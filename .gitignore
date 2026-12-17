@@ -1,0 +1,26 @@
+# Dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+
+# Tool caches
+.vite/
+.vite-temp/
+.eslintcache
+
+# Environment and local settings
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and temporary files
+logs/
+*.log
+*.log.*
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
