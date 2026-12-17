@@ -1,0 +1,117 @@
+:root {
+  /* Brand colors */
+  --color-primary: #153B5B;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E9F1FF;
+  --color-on-primary-container: #083252;
+  --color-secondary: #159E9A;
+  --color-on-secondary: #00201F;
+  --color-secondary-container: #D8F6F4;
+  --color-on-secondary-container: #003735;
+  --color-tertiary: #65CFC7;
+  --color-on-tertiary: #00201F;
+
+  /* Surfaces, text and outlines */
+  --color-surface: #F5F8FA;
+  --color-on-surface: #243746;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #EDF1F9;
+  --color-surface-container: #E4EBF2;
+  --color-on-surface-variant: #4D6171;
+  --color-outline: #73777E;
+  --color-outline-variant: #C3C7CE;
+
+  /* Status colors */
+  --color-success: #237A57;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E3F5EC;
+  --color-on-success-container: #003824;
+  --color-error: #B42318;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDEA;
+  --color-on-error-container: #690001;
+
+  /* Typography scales with the browser's default font size. */
+  --font-family: 'Heebo', Arial, sans-serif;
+  --font-size-heading: 1.5rem;
+  --font-weight-heading: 700;
+  --line-height-heading: 2rem;
+  --font-size-body: 1.125rem;
+  --font-weight-body: 400;
+  --line-height-body: 1.75rem;
+  --font-size-caption-label: 1rem;
+  --font-weight-caption-label: 500;
+  --line-height-caption-label: 1.375rem;
+  --font-size-supporting-body: 1rem;
+  --font-weight-supporting-body: 400;
+  --line-height-supporting-body: 1.5rem;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shape and elevation */
+  --radius-input: 8px;
+  --radius-chip: 8px;
+  --radius-badge: 8px;
+  --radius-card: 12px;
+  --radius-button: 12px;
+  --radius-nav-pill: 9999px;
+  --shadow-card: 0 2px 8px rgba(21, 59, 91, 0.06);
+
+  /* Touch targets and layout */
+  --touch-target: 48px;
+  --button-min-height: var(--touch-target);
+  --input-min-height: var(--touch-target);
+  --mobile-page-margin-inline: var(--space-4);
+  --card-padding: var(--space-4);
+
+  /* Motion */
+  --duration-interaction: 120ms;
+  --duration-surface-max: 200ms;
+  --timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-interaction: 0ms;
+    --duration-surface-max: 0ms;
+  }
+}
+
+/* Base styles inherit the document's language and direction. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-body);
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  max-inline-size: 100%;
+  font: inherit;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: medium solid var(--color-primary);
+  outline-offset: var(--space-1);
+}
