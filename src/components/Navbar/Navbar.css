@@ -9,7 +9,7 @@
   padding-block: var(--space-4);
   padding-inline: clamp(var(--mobile-page-margin-inline), 4vi, var(--space-10));
   background-color: var(--color-surface-container-lowest);
-  border-block-end: 1px solid color-mix(in srgb, var(--color-outline-variant) 60%, transparent);
+  border-block-end: var(--soft-rule);
   font-family: var(--font-family);
 }
 
@@ -26,4 +26,9 @@
   font-size: var(--font-size-caption-label);
   font-weight: var(--font-weight-caption-label);
   line-height: var(--line-height-caption-label);
+}
+
+@media (max-width: 27rem) {
+  .navbar { column-gap: var(--space-2); }
+  .navbar__label { margin-inline-start: 0; }
 }

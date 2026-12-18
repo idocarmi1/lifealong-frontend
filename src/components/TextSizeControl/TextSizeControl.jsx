@@ -34,13 +34,13 @@ export default function TextSizeControl() {
 
   useLayoutEffect(() => {
     const root = document.documentElement
-    const previous = root.style.fontSize
-    root.style.fontSize = `max(${size}%, ${16 * size / 100}px)`
+    const previous = root.style.getPropertyValue('--text-scale')
+    root.style.setProperty('--text-scale', String(size / 100))
     if (panel.current?.open) {
       document.activeElement?.scrollIntoView({ block: 'nearest' })
     }
     return () => {
-      root.style.fontSize = previous
+      root.style.setProperty('--text-scale', previous)
     }
   }, [size])
 

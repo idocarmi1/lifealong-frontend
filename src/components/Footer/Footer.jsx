@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router-dom'
 import './Footer.css'
 
 const items = [
@@ -29,17 +30,29 @@ const items = [
   },
 ]
 
-export default function Footer({ activeItem = 'today' }) {
+const paths = {
+  today: '/dashboard',
+  medications: '/medications',
+  record: '/intake',
+  history: '/medications#history',
+}
+
+export default function Footer() {
+  const { pathname, hash } = useLocation()
+  const current = hash === '#history' ? pathname + hash : pathname
   return (
     <footer className="footer">
       <nav aria-label="ניווט ראשי">
         <ul className="footer__items">
           {items.map(({ id, label, icon }) => (
-            <li key={id} aria-current={activeItem === id ? 'page' : undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                {icon}
-              </svg>
-              <span>{label}</span>
+            <li key={id}>
+              <Link to={paths[id]} aria-current={current === paths[id] ? 'page' :
+                  pathname === '/pain' && id === 'record' ? 'location' : undefined}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {icon}
+                </svg>
+                <span>{label}</span>
+              </Link>
             </li>
           ))}
         </ul>
