@@ -1,0 +1,96 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import './TextSizeControl.css'
+
+const key = 'lifealong.textSize'
+const levels = [100, 125, 150, 175, 200]
+
+function readLevel() {
+  try {
+    const saved = localStorage.getItem(key)
+    return levels.find(level => String(level) === saved) ?? 100
+  } catch {
+    return 100
+  }
+}
+
+function keepFocusInside(event) {
+  if (event.key !== 'Tab') return
+
+  const buttons = event.currentTarget.querySelectorAll('button')
+  const first = buttons[0]
+  const last = buttons[buttons.length - 1]
+  if (event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault()
+    const next = event.shiftKey ? last : first
+    next.focus()
+  }
+}
+
+export default function TextSizeControl() {
+  const [size, setSize] = useState(readLevel)
+  const [temporary, setTemporary] = useState(false)
+  const panel = useRef(null)
+  const trigger = useRef(null)
+
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const previous = root.style.fontSize
+    root.style.fontSize = `max(${size}%, ${16 * size / 100}px)`
+    if (panel.current?.open) {
+      document.activeElement?.scrollIntoView({ block: 'nearest' })
+    }
+    return () => {
+      root.style.fontSize = previous
+    }
+  }, [size])
+
+  function choose(value) {
+    if (!levels.includes(value)) return
+    setSize(value)
+    try {
+      localStorage.setItem(key, String(value))
+      setTemporary(false)
+    } catch {
+      setTemporary(true)
+    }
+  }
+
+  return (
+    <>
+      <button type="button" className="text-size-trigger" ref={trigger}
+        aria-haspopup="dialog" aria-label="נגישות, שינוי גודל הטקסט"
+        onClick={() => {
+          panel.current.showModal()
+          panel.current.scrollTop = 0
+        }}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"
+          stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 19 7 5l5 14M4 14h6M14 19l3.5-10L21 19M15.5 15h4"/>
+        </svg>
+        נגישות
+      </button>
+      <dialog ref={panel} className="text-size-panel" aria-labelledby="size-title"
+        onKeyDown={keepFocusInside}
+        onClose={() => trigger.current?.focus()}>
+        <div className="text-size-heading">
+          <h2 id="size-title">גודל הטקסט</h2>
+          <button type="button" aria-label="סגירה" onClick={() => panel.current.close()}>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"
+              fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M6 18 18 6"/>
+            </svg>
+          </button>
+        </div>
+        <div className="text-size-controls" dir="ltr">
+          <button type="button" aria-label="הקטנת הטקסט" aria-disabled={size === 100}
+            onClick={() => choose(size - 25)}>A−</button>
+          <output aria-live="polite" aria-atomic="true" aria-label="גודל הטקסט הנוכחי">{size}%</output>
+          <button type="button" aria-label="הגדלת הטקסט" aria-disabled={size === 200}
+            onClick={() => choose(size + 25)}>A+</button>
+        </div>
+        <button className="text-size-reset" type="button" onClick={() => choose(100)}>איפוס לגודל המקורי</button>
+        {temporary && <p role="status">הבחירה תקפה עד לרענון העמוד.</p>}
+      </dialog>
+    </>
+  )
+}
