@@ -169,3 +169,24 @@ textarea {
   outline: medium solid var(--color-primary);
   outline-offset: var(--space-1);
 }
+
+:root {
+  --content-width: 56rem;
+  --form-width: 40rem;
+  --card-min: 21rem;
+  --quick-min: 16rem;
+  --stroke: 1px;
+  --stroke-strong: 2px;
+  --stroke-active: 3px;
+  --rule: var(--stroke) solid var(--color-outline-variant);
+  --soft-rule: var(--stroke) solid color-mix(in srgb, var(--color-outline-variant) 60%, transparent);
+  --panel-width: 24rem;
+  --nav-width: 28rem;
+  --veil: color-mix(in srgb, var(--color-primary) 36%, transparent);
+}
+
+:root {
+  --minimum-text: 16px;
+  --text-scale: 1;
+  font-size: max(calc(100% * var(--text-scale)), calc(var(--minimum-text) * var(--text-scale)));
+}
