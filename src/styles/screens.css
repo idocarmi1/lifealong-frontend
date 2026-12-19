@@ -37,7 +37,12 @@
 .page :where(.page-heading,dl) { gap: var(--space-2); }
 .page .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr)); }
 .page .shortcuts { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--quick-min)), 1fr)); }
-.page .icon { flex: none; inline-size: var(--space-6); block-size: var(--space-6); }
+.page .icon {
+  flex: none;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  stroke-width: var(--icon-stroke-width);
+}
 .page .tile {
   flex: none;
   inline-size: var(--touch-target);

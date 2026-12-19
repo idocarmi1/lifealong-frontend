@@ -120,10 +120,18 @@
 
   /* Touch targets and layout */
   --touch-target: 48px;
+  --scaled-touch-target: max(var(--touch-target), 2em);
   --button-min-height: var(--touch-target);
   --input-min-height: var(--touch-target);
   --mobile-page-margin-inline: var(--space-4);
+  --navbar-padding-inline: clamp(var(--mobile-page-margin-inline), 4vi, var(--space-10));
   --card-padding: var(--space-4);
+  --focus-ring: medium solid var(--color-primary);
+
+  /* SVG strokes use viewBox units. */
+  --icon-size: var(--space-6);
+  --icon-stroke-width: 2;
+  --footer-icon-stroke-width: 1.8;
 
   /* Motion */
   --duration-interaction: 120ms;
@@ -166,7 +174,7 @@ textarea {
 
 /* Keyboard focus */
 :focus-visible {
-  outline: medium solid var(--color-primary);
+  outline: var(--focus-ring);
   outline-offset: var(--space-1);
 }
 
@@ -189,4 +197,39 @@ textarea {
   --minimum-text: 16px;
   --text-scale: 1;
   font-size: max(calc(100% * var(--text-scale)), calc(var(--minimum-text) * var(--text-scale)));
+}
+
+/* Responsive overrides follow component defaults. Query thresholds must
+   be literal lengths. The footer query scales with its container's font. */
+@media (max-width: 27rem) {
+  .navbar { column-gap: var(--space-2); }
+  .navbar__label { margin-inline-start: 0; }
+}
+
+@media (max-width: 40rem) {
+  .text-size-trigger { margin-inline-start: auto; }
+}
+
+@container (inline-size < 18em) {
+  .footer__items {
+    grid-template-columns: repeat(2, minmax(var(--touch-target), 1fr));
+  }
+}
+
+/* Allow the entire page to scroll when the bars leave little reading room. */
+@media (max-height: 25rem), (max-height: 32rem) and (max-width: 40rem) {
+  .app-shell {
+    block-size: auto;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .app-shell > main {
+    overflow: visible;
+  }
+
+  .app-shell > .navbar {
+    position: static;
+  }
 }

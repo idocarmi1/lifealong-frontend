@@ -54,37 +54,13 @@
 }
 
 .footer__items svg {
-  inline-size: var(--space-6);
-  block-size: var(--space-6);
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: var(--footer-icon-stroke-width);
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-@container (inline-size < 18em) {
-  .footer__items {
-    grid-template-columns: repeat(2, minmax(var(--touch-target), 1fr));
-  }
-}
-
-/* Allow the entire page to scroll when the bars leave little reading room. */
-@media (max-height: 25rem), (max-height: 32rem) and (max-width: 40rem) {
-  .app-shell {
-    block-size: auto;
-    min-block-size: 100vh;
-    min-block-size: 100dvh;
-    grid-template-rows: auto 1fr auto;
-  }
-
-  .app-shell > main {
-    overflow: visible;
-  }
-
-  .app-shell > .navbar {
-    position: static;
-  }
 }
 
 .footer__items a:hover { text-decoration: underline; }

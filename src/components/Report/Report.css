@@ -28,12 +28,12 @@
 .report :where(input,textarea)::placeholder { color: var(--color-on-surface-variant); opacity: 1; }
 .report .scale {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(max(var(--touch-target), 2em), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--scaled-touch-target), 1fr));
   gap: var(--space-2);
 }
 .report .scale label { position: relative; justify-content: center; padding: var(--space-1); }
 .report .scale input { position: absolute; inset: 0; opacity: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
-.report .scale label:has(:focus-visible) { outline: medium solid var(--color-primary); outline-offset: var(--stroke); }
+.report .scale label:has(:focus-visible) { outline: var(--focus-ring); outline-offset: var(--stroke); }
 .report .scale label:has(:checked) {
   background: var(--color-primary);
   color: var(--color-on-primary);
