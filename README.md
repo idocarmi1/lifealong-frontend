@@ -1,57 +1,98 @@
 # LifeAlong
 
-**A Hebrew, right-to-left frontend for reviewing a daily medication schedule and recording personal reports.**
+**A Hebrew, right-to-left frontend for reviewing a daily medication schedule and practicing intake and pain reporting.**
 
-Developed by **Ido Carmi** for the Vibe Coding course, Lesson 6. The demo starts with a single question a patient might ask at the end of the day. Which intakes have I already recorded? The dashboard shows a fixed example of two planned medications and one recorded intake.
+[Preview](#application-preview) · [Run locally](#run-locally) · [Try the demo](#review-a-complete-interaction) · [Engineering guides](#engineering-guides)
 
-> **Use fictional data only.** This is a course demonstration. The forms simulate submission and retry. They do not send or save reports, update the daily totals or provide medical advice.
+## Why LifeAlong
+
+*Which intakes have I already recorded today?* When treatment spans days and nights, it can be hard to recall the last intake, the purpose of a medication or what to report later. LifeAlong aims to make the daily routine easier to follow for Hebrew-speaking people managing ongoing treatment, initially in oncology. Clear labels and adjustable text help people with different levels of digital confidence.
+
+This frontend shows a fixed day with two planned medications and one recorded intake. The dashboard distinguishes a personal report from a documented instruction. The second medication illustrates what happens when its purpose is missing.
+
+> **Use fictional data only.** Both forms simulate submission and retry. They never send or save reports, change the daily totals or provide medical advice. No account, credentials or environment file are needed.
+
+## Application preview
+
+Chromium captures from the production build. Select a mobile image for the original 390 px view or open the 1440 px desktop view to see the full page.
+
+| Today Dashboard | My Medications | Record Medication Intake | Pain Tracking |
+| :---: | :---: | :---: | :---: |
+| [![Daily summary and medication status](docs/screenshots/dashboard-mobile.png)](docs/screenshots/dashboard-mobile.png) | [![Medication details and source](docs/screenshots/medications-mobile.png)](docs/screenshots/medications-mobile.png) | [![Medication selection and quantity fields](docs/screenshots/intake-mobile.png)](docs/screenshots/intake-mobile.png) | [![Pain scale and location field](docs/screenshots/pain-mobile.png)](docs/screenshots/pain-mobile.png) |
+| [Desktop](docs/screenshots/dashboard-desktop.png) | [Desktop](docs/screenshots/medications-desktop.png) | [Desktop](docs/screenshots/intake-desktop.png) | [Desktop](docs/screenshots/pain-desktop.png) |
 
 ## Run locally
 
-Use Node.js 24 and npm 11, the versions used for the development checks. From the directory containing `package.json`, run these commands.
+Use Node.js 24 and npm 11 to match the development checks. From the directory containing `package.json`, run the following commands.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The root path redirects to `/dashboard`. No account, API credentials or environment file are required.
+Open the local URL printed by Vite. The root path redirects to `/dashboard`.
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Restore the dependency tree from the committed lockfile. |
+| `npm run dev` | Start the local Vite development server. |
+| `npm run lint` | Run ESLint with zero warnings allowed. |
+| `npm run build` | Generate optimized production assets in `dist/`. |
+| `npm run preview` | Serve the existing build locally after running the build command. |
 
 ## Explore the four screens
 
-| Screen | Route | What to try |
+| Screen and source | Route | What to try |
 | --- | --- | --- |
-| [Today](src/pages/TodayDashboard.jsx) | `/dashboard` | Compare the two medication cards. Open `/dashboard?demo=empty` to see the empty state. |
-| [My medications](src/pages/MyMedications.jsx) | `/medications` | Review the example details. Select History in the bottom bar to reach `/medications#history`. |
-| [Record intake](src/pages/RecordMedicationIntake.jsx) | `/intake` | Follow a medication card or open `/intake?med=b` to preselect the second example. Changing medication clears the previous intake fields. |
-| [Pain report](src/pages/PainTracking.jsx) | `/pain` | Choose a self-reported intensity from 0 to 10, enter a location and time, and optionally add notes. |
-
-The add and edit controls explain the limits of the demo. There is no account system or backend. Only the text-size preference is written to local storage, under `lifealong.textSize`.
+| [Today Dashboard](src/pages/TodayDashboard.jsx) | `/dashboard` | Compare recorded quantities and last intake times. Try `/dashboard?demo=empty` for the empty state. |
+| [My Medications](src/pages/MyMedications.jsx) | `/medications` | Inspect details and sources. History in the bottom bar targets `/medications#history` on this same page. |
+| [Record Medication Intake](src/pages/RecordMedicationIntake.jsx) | `/intake` | Follow a medication card or use `/intake?med=b`. Changing the selection clears previous intake fields. |
+| [Pain Tracking](src/pages/PainTracking.jsx) | `/pain` | Use the dashboard shortcut. Select a self-reported intensity from 0 to 10, then enter location, date, time and optional notes. |
 
 ## Review a complete interaction
 
-1. Open **Today** and choose the intake action on the second medication card.
+1. On Today, choose the intake action on the second medication card.
 2. Submit the incomplete form. Focus moves to the first invalid field and a message appears beside it.
-3. Complete the form with fictional values. Enter `03122026` and `1345` and leave each field. The display changes to `03/12/2026` and `13:45`.
-4. Expand **בדיקת מצבי שמירה** and choose **ללא חיבור** to simulate an offline submission. The form keeps its values. Select the retry action to return to Today.
-5. Open **נגישות** in the header, increase text size and press Escape. Reload the page to check that the size persists.
+3. Enter a fictional positive quantity and select the example unit. Type `03122026` and `1345`. Leave each field to see `03/12/2026` and `13:45`.
+4. Expand **בדיקת מצבי שמירה** (save scenarios), choose **ללא חיבור** (offline) and submit. The values remain visible. Activate retry to return to Today. The status explains why the count is still one of two.
+5. Open **נגישות** (accessibility) in the header, increase text size and press Escape. Reload to check that the preference persists when browser storage is available.
 
-## Implementation
+## Frontend architecture
 
-React and Vite render the interface. React Router handles navigation and browser history. Shared [components](src/components/) use the [design system](DESIGN.md) and [CSS variables](src/styles/globals.css). The app loads Heebo locally under the [SIL Open Font License](src/assets/fonts/heebo/LICENSE.txt). All example records live in [demo.js](src/data/demo.js).
+| Technology | Role in the current implementation |
+| --- | --- |
+| React 19 and JSX | Compose a shared shell, reusable cards and form controls with page-specific content. |
+| Vite 8 | Serve the development app and bundle JavaScript, CSS and local fonts. |
+| React Router 7 | Map browser locations to screens, medication selections and in-page destinations. |
+| CSS custom properties and Heebo | Apply the [design system](DESIGN.md) across responsive layouts using [global tokens](src/styles/globals.css) and [locally hosted fonts](src/assets/fonts/heebo/LICENSE.txt). |
+| ESLint 10 and npm | Check JavaScript and React usage and reproduce installs with the lockfile. |
 
-## Development checks
+[App](src/App.jsx) keeps the navbar, text-size control and bottom navigation around the active page. [Shared components](src/components/) handle headings, actions, medication cards and report validation. The dashboard and medication views read [fictional examples](src/data/demo.js). A successful simulation passes a status flag back to Today.
 
-```sh
-npm run lint
-npm run build
-npm run preview
-```
+### Hebrew and accessibility
 
-The preview command serves the production build locally. Check all four routes at 375px and desktop widths, then repeat with larger text. Test keyboard navigation, browser Back and Forward, invalid dates, failed submissions and retry. The layout supports five text sizes from 100% to 200%.
+The interface uses Hebrew RTL layout with left-to-right numeric fields for dates and times. The text-size dialog offers five steps from 100% to 200%. Navigation moves focus to a heading or a requested section. Invalid fields receive a linked inline error. Short displays allow the whole page to scroll.
 
-## Course edition
+## Engineering guides
 
-This repository preserves 12 frontend changesets in development order, with their original author dates and commit subjects. The course export uses a GitHub no-reply address, adapts the contributor instructions and omits private planning files and merge history. Its commit identifiers differ from the originals. A separate documentation commit adds this guide.
+| Guide | What it covers |
+| --- | --- |
+| [Development stages](docs/development-stages.md) | Trace the project from infrastructure and design tokens through four screens, review and public export. |
+| [Frontend architecture](docs/architecture.md) | Follow rendering, navigation, data flow and simulated form outcomes in two diagrams. |
+| [Git workflow](docs/git-workflow.md) | Keep reviewed work on `main` and prepare changes on `work` for validation, review and a pull request. |
+| [Testing and quality assurance](docs/testing.md) | Reproduce the 375 px and desktop checks, keyboard navigation, larger text, browser history, invalid dates, failure and retry. |
+| [DevSecOps roadmap](docs/devsecops-roadmap.md) | Compare current manual checks with proposed CI, security scanning and controlled delivery. |
 
-Development guidance is in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
+## Limits and future work
+
+Add and edit controls explain the demo boundaries. There is no backend or authentication. Only the text-size preference is written to local storage under `lifealong.textSize`. The demo cannot serve as a treatment record.
+
+Future work could automate the existing checks and broaden browser and assistive technology testing. Handling real patient information would require a separate privacy, security and product review.
+
+## Author and course edition
+
+**Ido Carmi** is the sole developer and product owner. This edition documents Lesson 6 of the Vibe Coding course.
+
+The public baseline preserves 12 frontend changesets in development order, with their original author dates and commit subjects. A thirteenth commit added the original guide. The sanitized export uses a GitHub no-reply address, adapts contributor instructions and excludes private planning files and merge history. Its commit identifiers differ from the originals.
+
+See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for development guidance.
