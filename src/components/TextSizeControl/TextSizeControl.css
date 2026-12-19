@@ -30,6 +30,13 @@
 
 .text-size-trigger svg { flex: none; }
 
+.text-size-trigger svg,
+.text-size-heading svg {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+  stroke-width: var(--icon-stroke-width);
+}
+
 .text-size-panel {
   inline-size: min(var(--panel-width), 100% - 2 * var(--space-3));
   max-inline-size: 100%;
@@ -74,7 +81,7 @@
 .text-size-controls button {
   background: var(--color-primary);
   color: var(--color-on-primary);
-  min-inline-size: max(var(--touch-target), 2em);
+  min-inline-size: var(--scaled-touch-target);
 }
 
 .text-size-controls button[aria-disabled="true"] {
@@ -90,7 +97,3 @@
 }
 
 .text-size-reset { inline-size: 100%; }
-
-@media (max-width: 40rem) {
-  .text-size-trigger { margin-inline-start: auto; }
-}

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="975" viewBox="0 0 1000 975" role="img" aria-labelledby="title desc">
+<title id="title">LifeAlong | Planned system architecture</title>
+<desc id="desc">A code push to GitHub triggers a Vercel build. Vercel serves the Hebrew-first React app. The patient records and reviews data. Supabase Auth returns a session, the Supabase API processes authenticated requests, and PostgreSQL enforces account-level Row Level Security.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif} .title{font-size:32px;font-weight:700;letter-spacing:-1.2px}.section{font-size:21px;font-weight:700;letter-spacing:-.4px}.node{font-size:22px;font-weight:700;letter-spacing:-.45px}.body{font-size:16px}.edge{font-size:15px;font-weight:600}.small{font-size:14px;font-weight:600;letter-spacing:.3px}</style>
+<defs>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7151a4"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3565a8"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#277264"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="975" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="35" y="53" class="title" fill="#152e3d" text-anchor="start">LifeAlong</text>
+<path d="M191 29L191 56" fill="none" stroke="#cbd5d9" stroke-width="1"/>
+<text x="212" y="51" class="section" fill="#334b59" text-anchor="start">System architecture</text>
+<text x="957" y="49" class="small" fill="#526571" text-anchor="end">Planned MVP</text>
+<rect x="19" y="76" width="962" height="155" rx="19" fill="#f7f4fc" stroke="#ded3ef" stroke-width="1.2"/>
+<rect x="41" y="94" width="4" height="22" rx="2" fill="#7151a4" stroke="none" stroke-width="1"/>
+<text x="57" y="112" class="section" fill="#7151a4" text-anchor="start">01 – Deployment</text>
+<rect x="19" y="273" width="962" height="234" rx="19" fill="#f2f7ff" stroke="#ccddf4" stroke-width="1.2"/>
+<rect x="41" y="291" width="4" height="22" rx="2" fill="#3565a8" stroke="none" stroke-width="1"/>
+<text x="57" y="309" class="section" fill="#3565a8" text-anchor="start">02 – Client Application</text>
+<rect x="19" y="574" width="962" height="378" rx="19" fill="#f1f9f7" stroke="#c9e4dc" stroke-width="1.2"/>
+<rect x="41" y="592" width="4" height="22" rx="2" fill="#277264" stroke="none" stroke-width="1"/>
+<text x="57" y="610" class="section" fill="#277264" text-anchor="start">03 – Supabase Cloud</text>
+<rect x="48" y="134" width="357" height="75" rx="13" fill="#ffffff" stroke="#c1addd" stroke-width="1.4"/>
+<rect x="65" y="151" width="42" height="42" rx="11" fill="#f1ebfa" stroke="none" stroke-width="1"/>
+<g transform="translate(74 160)" fill="none" stroke="#7151a4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="20" r="2.4"/><circle cx="18" cy="7" r="2.4"/><path d="M6 8v9m0-2c7 0 12-1 12-6"/></g>
+<text x="122" y="165" class="node" fill="#392653" text-anchor="start">GitHub</text>
+<text x="122" y="190" class="body" fill="#5a4a70" text-anchor="start">Source Control</text>
+<rect x="594" y="134" width="357" height="75" rx="13" fill="#ffffff" stroke="#c1addd" stroke-width="1.4"/>
+<rect x="611" y="151" width="42" height="42" rx="11" fill="#f1ebfa" stroke="none" stroke-width="1"/>
+<g transform="translate(620 160)" fill="none" stroke="#7151a4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 23 22H1Z"/></g>
+<text x="668" y="165" class="node" fill="#392653" text-anchor="start">Vercel</text>
+<text x="668" y="190" class="body" fill="#5a4a70" text-anchor="start">Build &amp; Deployment</text>
+<path d="M405 176L591 176" fill="none" stroke="#7151a4" stroke-width="1.8" marker-end="url(#purple)"/>
+<text x="499" y="163" class="edge" fill="#7151a4" text-anchor="middle">Deploy on code push</text>
+<path d="M773 209L773 325" fill="none" stroke="#7151a4" stroke-width="1.8" marker-end="url(#purple)"/>
+<rect x="783" y="238" width="185" height="28" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="790" y="258" class="edge" fill="#7151a4" text-anchor="start">Serves built React app</text>
+<rect x="40" y="350" width="102" height="100" rx="13" fill="#ffffff" stroke="#a9c3e7" stroke-width="1.4"/>
+<rect x="70" y="361" width="42" height="42" rx="11" fill="#e8f0fc" stroke="none" stroke-width="1"/>
+<g transform="translate(79 370)" fill="none" stroke="#3565a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M3 22v-2a9 8 0 0 1 18 0v2"/></g>
+<text x="91" y="432" class="body" fill="#25496f" text-anchor="middle">Patient</text>
+<rect x="311" y="327" width="640" height="157" rx="13" fill="#ffffff" stroke="#9bbbe6" stroke-width="1.4"/>
+<rect x="333" y="343" width="42" height="42" rx="11" fill="#e7f0ff" stroke="none" stroke-width="1"/>
+<g transform="translate(342 352)" fill="none" stroke="#3565a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="23" height="18" rx="3"/><path d="M1 9h23m-18-3h1m3 0h1"/></g>
+<text x="391" y="361" class="node" fill="#193b68" text-anchor="start">React + Vite Frontend</text>
+<text x="391" y="384" class="body" fill="#385678" text-anchor="start">Hebrew-first interface with full RTL support</text>
+<path d="M333 402L927 402" fill="none" stroke="#d5e1f2" stroke-width="1"/>
+<text x="335" y="432" class="body" fill="#273945" text-anchor="start">Login / Register · Today Dashboard · My Medications · Record Medication Intake</text>
+<text x="335" y="459" class="body" fill="#273945" text-anchor="start">Pain Tracking · Sleep Tracking · Combined Timeline · Profile &amp; Settings</text>
+<path d="M142 382L309 382" fill="none" stroke="#3565a8" stroke-width="1.8" marker-end="url(#blue)"/>
+<text x="226" y="370" class="edge" fill="#3565a8" text-anchor="middle">Record or review</text>
+<path d="M311 449L144 449" fill="none" stroke="#3565a8" stroke-width="1.8" marker-end="url(#blue)"/>
+<text x="226" y="414" class="edge" fill="#3565a8" text-anchor="middle">Dashboard / timeline</text>
+<text x="226" y="434" class="edge" fill="#3565a8" text-anchor="middle">/ history</text>
+<path d="M364 484L364 641" fill="none" stroke="#277264" stroke-width="1.8" marker-end="url(#teal)"/>
+<rect x="317.0" y="518" width="94" height="44" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="364" y="535" class="edge" fill="#277264" text-anchor="middle">Login /</text>
+<text x="364" y="553" class="edge" fill="#277264" text-anchor="middle">registration</text>
+<path d="M490 643L490 486" fill="none" stroke="#277264" stroke-width="1.8" marker-end="url(#teal)"/>
+<rect x="405.0" y="518" width="170" height="44" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="490" y="535" class="edge" fill="#277264" text-anchor="middle">Authenticated session /</text>
+<text x="490" y="553" class="edge" fill="#277264" text-anchor="middle">JWT</text>
+<path d="M691 484L691 641" fill="none" stroke="#277264" stroke-width="1.8" marker-end="url(#teal)"/>
+<rect x="609.5" y="518" width="163" height="44" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="691" y="535" class="edge" fill="#277264" text-anchor="middle">Authenticated reads /</text>
+<text x="691" y="553" class="edge" fill="#277264" text-anchor="middle">writes</text>
+<path d="M860 643L860 486" fill="none" stroke="#277264" stroke-width="1.8" marker-end="url(#teal)"/>
+<rect x="776.0" y="518" width="168" height="44" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="860" y="535" class="edge" fill="#277264" text-anchor="middle">Response /</text>
+<text x="860" y="553" class="edge" fill="#277264" text-anchor="middle">save confirmation</text>
+<rect x="48" y="643" width="508" height="78" rx="13" fill="#ffffff" stroke="#9acabd" stroke-width="1.4"/>
+<rect x="66" y="660" width="42" height="42" rx="11" fill="#e1f3ed" stroke="none" stroke-width="1"/>
+<g transform="translate(75 669)" fill="none" stroke="#277264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="19" height="12" rx="3"/><path d="M7 11V7a5.5 5.5 0 0 1 11 0v4m-5.5 5v3"/></g>
+<text x="124" y="675" class="node" fill="#164f44" text-anchor="start">Supabase Auth</text>
+<text x="124" y="699" class="body" fill="#355e56" text-anchor="start">Authentication and user sessions</text>
+<rect x="584" y="643" width="367" height="78" rx="13" fill="#ffffff" stroke="#9acabd" stroke-width="1.4"/>
+<rect x="602" y="660" width="42" height="42" rx="11" fill="#e1f3ed" stroke="none" stroke-width="1"/>
+<g transform="translate(611 669)" fill="none" stroke="#277264" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></g>
+<text x="660" y="675" class="node" fill="#164f44" text-anchor="start">Supabase API</text>
+<text x="660" y="699" class="body" fill="#355e56" text-anchor="start">Authenticated data requests</text>
+<path d="M675 721L675 819" fill="none" stroke="#277264" stroke-width="1.8" marker-end="url(#teal)"/>
+<rect x="595.0" y="744" width="160" height="44" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="675" y="761" class="edge" fill="#277264" text-anchor="middle">Authorized queries /</text>
+<text x="675" y="779" class="edge" fill="#277264" text-anchor="middle">writes</text>
+<path d="M860 821L860 723" fill="none" stroke="#277264" stroke-width="1.8" marker-end="url(#teal)"/>
+<rect x="787.5" y="744" width="145" height="44" rx="8" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="860" y="761" class="edge" fill="#277264" text-anchor="middle">Query results /</text>
+<text x="860" y="779" class="edge" fill="#277264" text-anchor="middle">saved records</text>
+<rect x="48" y="821" width="903" height="111" rx="13" fill="#fff4cf" stroke="#d2b160" stroke-width="1.4"/>
+<rect x="65" y="841" width="42" height="42" rx="11" fill="#ffe7a6" stroke="none" stroke-width="1"/>
+<g transform="translate(74 850)" fill="none" stroke="#805a15" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="10" ry="4"/><path d="M2 5v14c0 5 20 5 20 0V5M2 12c0 5 20 5 20 0"/></g>
+<text x="125" y="853" class="node" fill="#533e15" text-anchor="start">PostgreSQL Database</text>
+<text x="125" y="883" class="body" fill="#614d28" text-anchor="start">Medication records · Intake history</text>
+<text x="125" y="908" class="body" fill="#614d28" text-anchor="start">Pain records · Sleep records</text>
+<path d="M486 839L486 914" fill="none" stroke="#dec78a" stroke-width="1"/>
+<g transform="translate(506 842)" fill="none" stroke="#805a15" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 4v6c0 5-5 9-9 12-4-3-9-7-9-12V6z"/><path d="m7 12 3 3 6-7"/></g>
+<text x="541" y="860" class="section" fill="#64470f" text-anchor="start">Row Level Security (RLS)</text>
+<text x="510" y="887" class="body" fill="#614d28" text-anchor="start">Database policies restrict reads and writes</text>
+<text x="510" y="908" class="body" fill="#614d28" text-anchor="start">to the patient’s account.</text>
+</svg>
