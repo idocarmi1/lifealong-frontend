@@ -2,7 +2,7 @@
 
 **A Hebrew, right-to-left frontend for reviewing a daily medication schedule and practicing intake and pain reporting.**
 
-[Preview](#application-preview) · [Run locally](#run-locally) · [Try the demo](#review-a-complete-interaction) · [Engineering guides](#engineering-guides)
+[Preview](#application-preview) · [System plan](#high-level-architecture) · [Run locally](#run-locally) · [Try the demo](#review-a-complete-interaction) · [Engineering guides](#engineering-guides)
 
 ## Why LifeAlong
 
@@ -20,6 +20,14 @@ Chromium captures from the production build. Select a mobile image for the origi
 | :---: | :---: | :---: | :---: |
 | [![Daily summary and medication status](docs/screenshots/dashboard-mobile.png)](docs/screenshots/dashboard-mobile.png) | [![Medication details and source](docs/screenshots/medications-mobile.png)](docs/screenshots/medications-mobile.png) | [![Medication selection and quantity fields](docs/screenshots/intake-mobile.png)](docs/screenshots/intake-mobile.png) | [![Pain scale and location field](docs/screenshots/pain-mobile.png)](docs/screenshots/pain-mobile.png) |
 | [Desktop](docs/screenshots/dashboard-desktop.png) | [Desktop](docs/screenshots/medications-desktop.png) | [Desktop](docs/screenshots/intake-desktop.png) | [Desktop](docs/screenshots/pain-desktop.png) |
+
+## High-level architecture
+
+**Planned MVP.** The diagram shows how a future release could serve the React app through Vercel, authenticate patients with Supabase Auth and use PostgreSQL row-level security to restrict access to each patient's records.
+
+![Planned LifeAlong architecture showing the GitHub to Vercel deployment path, Hebrew React interface, Supabase authentication and API, and PostgreSQL access policies.](docs/architecture/lifealong-architecture.svg)
+
+**Current course demo.** The four screens run in the browser with fictional data. Sign-in, cloud storage, sleep tracking, the combined timeline and automatic deployment are future work. See the [implemented frontend and navigation diagrams](docs/architecture.md) for what you can test today.
 
 ## Run locally
 
