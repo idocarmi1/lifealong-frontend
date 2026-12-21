@@ -13,8 +13,20 @@ const symbols = {
   check: <path d="m4 12 5 5L20 6" />,
 }
 export function Icon({ name }) {
-  return <svg viewBox="0 0 24 24" aria-hidden="true" className="icon" stroke="currentColor" fill="none"
-    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{symbols[name]}</svg>
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="icon"
+      stroke="currentColor"
+      fill="none"
+      strokeWidth="var(--icon-stroke-width)"
+      strokeLinecap="var(--icon-line-style)"
+      strokeLinejoin="var(--icon-line-style)"
+    >
+      {symbols[name]}
+    </svg>
+  )
 }
 
 export function PageHeader({ title, subtitle, home = false }) {

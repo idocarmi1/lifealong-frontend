@@ -63,8 +63,15 @@ export default function TextSizeControl() {
           panel.current.showModal()
           panel.current.scrollTop = 0
         }}>
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"
-          stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          stroke="currentColor"
+          fill="none"
+          strokeWidth="var(--icon-stroke-width)"
+          strokeLinecap="var(--icon-line-style)"
+          strokeLinejoin="var(--icon-line-style)"
+        >
           <path d="M2 19 7 5l5 14M4 14h6M14 19l3.5-10L21 19M15.5 15h4"/>
         </svg>
         נגישות
@@ -75,8 +82,14 @@ export default function TextSizeControl() {
         <div className="text-size-heading">
           <h2 id="size-title">גודל הטקסט</h2>
           <button type="button" aria-label="סגירה" onClick={() => panel.current.close()}>
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"
-              fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="var(--icon-stroke-width)"
+              strokeLinecap="var(--icon-line-style)"
+            >
               <path d="M6 6l12 12M6 18 18 6"/>
             </svg>
           </button>

@@ -15,15 +15,15 @@ function DailySummaryCard() {
 
   return <section className="summary stack daily-summary">
     <div className="summary-ring" aria-hidden="true">
-      <svg viewBox="0 0 100 100" fill="none" strokeWidth="11">
+      <svg viewBox="0 0 100 100" fill="none" strokeWidth="var(--progress-stroke)">
         <defs>
           <linearGradient id="intake-fill" x1="0" x2="1" y1="0" y2="0">
-            <stop stopColor="#00bcab"/>
-            <stop offset=".55" stopColor="#00977f"/>
-            <stop offset="1" stopColor="#00c9ac"/>
+            <stop stopColor="var(--progress-start)"/>
+            <stop offset=".55" stopColor="var(--progress-midpoint)"/>
+            <stop offset="1" stopColor="var(--progress-end)"/>
           </linearGradient>
         </defs>
-        <circle cx="50" cy="50" r="44.5" stroke="currentColor" opacity=".2"/>
+        <circle cx="50" cy="50" r="44.5" stroke="currentColor" opacity="var(--progress-track-opacity)"/>
         <circle cx="50" cy="50" r="44.5" stroke="url(#intake-fill)" pathLength="100"
           strokeDasharray={`${percent} 100`} transform="rotate(-90 50 50)"/>
       </svg>

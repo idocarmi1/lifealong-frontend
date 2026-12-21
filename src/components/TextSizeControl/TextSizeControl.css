@@ -15,17 +15,17 @@
   background: var(--color-primary-container);
   color: var(--color-primary);
   cursor: pointer;
-  transition: box-shadow var(--duration-interaction) var(--timing-function);
+  transition: var(--text-control-transition);
 }
 
 .text-size-trigger:hover,
 .text-size-panel button:not([aria-disabled="true"]):hover {
-  box-shadow: inset 0 0 0 var(--stroke-strong) currentColor;
+  box-shadow: var(--text-control-hover-shadow);
 }
 
 .text-size-trigger:active,
 .text-size-panel button:not([aria-disabled="true"]):active {
-  box-shadow: inset 0 0 0 var(--stroke-active) currentColor;
+  box-shadow: var(--text-control-pressed-shadow);
 }
 
 .text-size-trigger svg { flex: none; }
@@ -38,9 +38,9 @@
 }
 
 .text-size-panel {
-  inline-size: min(var(--panel-width), 100% - 2 * var(--space-3));
+  inline-size: min(var(--panel-width), 100% - var(--panel-edge-space));
   max-inline-size: 100%;
-  max-block-size: calc(100dvh - 2 * var(--space-3));
+  max-block-size: calc(100dvh - var(--panel-edge-space));
   padding: var(--space-4);
   overflow: auto;
   overscroll-behavior: contain;
@@ -71,7 +71,7 @@
   line-height: var(--line-height-body);
 }
 
-.text-size-heading button { background: transparent; }
+.text-size-heading button { background: var(--clear-background); }
 
 .text-size-controls {
   margin-block: var(--space-4);
@@ -93,7 +93,7 @@
 .text-size-controls output {
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-heading);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--text-control-numerals);
 }
 
 .text-size-reset { inline-size: 100%; }

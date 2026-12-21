@@ -11,7 +11,7 @@
 .page h1 { font-size: var(--font-size-heading); line-height: var(--line-height-heading); }
 .page :where(h2,h3,legend) { font-size: var(--font-size-body); line-height: var(--line-height-body); }
 .page :where(a,button,summary) { cursor: pointer; text-decoration: none; }
-.page :where(a,button,summary):hover { text-decoration: underline; }
+.page :where(a,button,summary):hover { text-decoration: var(--interactive-decoration); }
 .page :where(.muted,dl,.info,.page-heading p,.summary p) {
   color: var(--color-on-surface-variant);
   font-size: var(--font-size-supporting-body);
@@ -75,7 +75,7 @@
 .page .action {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-button);
-  border: var(--stroke) solid var(--color-primary);
+  border: var(--action-border);
   justify-content: center;
   background: var(--color-primary);
   color: var(--color-on-primary);
