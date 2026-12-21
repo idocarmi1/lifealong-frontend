@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 162">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5db"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffe6b3"/>
+      <stop offset="1" stop-color="#fffdf4"/>
+    </linearGradient>
+    <linearGradient id="distant" x2=".05" y2="1">
+      <stop stop-color="#b8e0f7"/>
+      <stop offset="1" stop-color="#e9f1ff"/>
+    </linearGradient>
+    <linearGradient id="hills" x2=".1" y2="1">
+      <stop stop-color="#91d1d8"/>
+      <stop offset="1" stop-color="#ceebd4"/>
+    </linearGradient>
+    <linearGradient id="meadow" x2=".25" y2="1">
+      <stop stop-color="#68bdbd"/>
+      <stop offset="1" stop-color="#a4d6d7"/>
+    </linearGradient>
+    <linearGradient id="tree">
+      <stop stop-color="#168888"/>
+      <stop offset=".6" stop-color="#39a1a0"/>
+      <stop offset="1" stop-color="#78c3bc"/>
+    </linearGradient>
+    <g id="cypress" fill="url(#tree)">
+      <path d="M-1 0v-6C-14-7-2-70 0-70S14-7 1-6V0Z"/>
+    </g>
+  </defs>
+  <ellipse cx="316" cy="85" rx="282" ry="88" fill="url(#glow)"/>
+  <circle cx="364" cy="75" r="31" fill="url(#sun)"/>
+  <path fill="url(#distant)" d="M0 80C53 68 46 87 103 68S155 78 208 64S283 88 318 81S370 99 430 81S476 73 523 78S585 62 640 81V162H0Z"/>
+  <path fill="#c0e7ec" d="M0 110Q80 79 135 98T255 111Q310 124 375 104T535 114L640 128V162H0Z"/>
+  <path fill="url(#hills)" d="M0 120Q77 105 145 94C219 81 236 101 314 111L389 132V162H0Z"/>
+  <path fill="url(#meadow)" d="M0 111C95 101 178 131 288 162H0Z"/>
+  <path fill="url(#meadow)" d="M249 162C278 141 338 133 399 122S516 94 640 131V162Z"/>
+  <path fill="#fff" d="M304 110C346 116 390 122 271 133C212 140 250 152 288 162H366C290 147 246 143 331 131C396 121 326 113 304 110Z"/>
+  <use href="#cypress" transform="translate(64 111) scale(1 .94)"/>
+  <use href="#cypress" transform="translate(84 112) scale(1.06 1.11)"/>
+  <use href="#cypress" transform="translate(104 115) scale(.92 .94)"/>
+</svg>

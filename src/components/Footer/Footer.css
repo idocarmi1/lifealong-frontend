@@ -24,6 +24,8 @@
   line-height: var(--line-height-caption-label);
 }
 
+.footer .navbar__identity { display: none; }
+
 .footer__items {
   display: grid;
   grid-template-columns: repeat(4, minmax(var(--touch-target), 1fr));

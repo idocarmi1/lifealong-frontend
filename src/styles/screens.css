@@ -102,3 +102,6 @@
 .page .cards, .page .report, .page .report > .card { gap: var(--space-4); }
 .page :where(h1, h2, details)[tabindex="-1"] { scroll-margin-block-start: var(--space-3); }
 .page h1:focus { outline: none; }
+
+.summary-ring, .summary-desktop, .medicine-source span,
+.dashboard-medicines .action .icon:last-child { display: none; }

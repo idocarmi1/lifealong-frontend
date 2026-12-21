@@ -13,6 +13,9 @@
   font-family: var(--font-family);
 }
 
+.navbar__identity { display: contents; }
+.navbar__brand svg { display: none; }
+
 .navbar__brand {
   color: var(--color-primary);
   font-size: var(--font-size-heading);

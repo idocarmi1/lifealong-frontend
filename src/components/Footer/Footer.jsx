@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { Brand } from '../Navbar/Navbar.jsx'
 import './Footer.css'
 
 const items = [
@@ -42,6 +43,7 @@ export default function Footer() {
   const current = hash === '#history' ? pathname + hash : pathname
   return (
     <footer className="footer">
+      <Brand />
       <nav aria-label="ניווט ראשי">
         <ul className="footer__items">
           {items.map(({ id, label, icon }) => (

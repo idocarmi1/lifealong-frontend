@@ -1,3 +1,5 @@
+@import './desktop.css' (min-width: 1024px);
+
 @font-face {
   font-family: 'Heebo';
   font-style: normal;
@@ -191,6 +193,15 @@ textarea {
   --panel-width: 24rem;
   --nav-width: 28rem;
   --veil: color-mix(in srgb, var(--color-primary) 36%, transparent);
+
+  /* The desktop shell scales with the viewport and the text preference. */
+  --sidebar-width: clamp(14rem, 20.875vi, 22rem);
+  --desktop-inset: max(min(2.65vi, var(--space-10)), (100% - 80rem) / 2);
+  --desktop-text: clamp(var(--font-size-body), calc(1.55vi * var(--text-scale)), var(--font-size-heading));
+  --desktop-icon: calc(1.5 * var(--desktop-text));
+  --desktop-control: calc(5.75 * var(--desktop-text));
+  --toolbar-height: calc(var(--space-10) + var(--desktop-control) / 3);
+  --desktop-gap: calc(var(--space-4) + var(--space-1));
 }
 
 :root {
@@ -217,7 +228,7 @@ textarea {
 }
 
 /* Allow the entire page to scroll when the bars leave little reading room. */
-@media (max-height: 25rem), (max-height: 32rem) and (max-width: 40rem) {
+@media (max-height: 25rem) and (width < 1024px), (max-height: 32rem) and (max-width: 40rem) {
   .app-shell {
     block-size: auto;
     min-block-size: 100vh;
@@ -232,4 +243,38 @@ textarea {
   .app-shell > .navbar {
     position: static;
   }
+}
+
+/* Shared desktop surfaces and text. Keep the mobile palette unchanged. */
+@media (min-width: 1024px) {
+  .app-shell {
+    --desktop-ink: #041b35;
+    --desktop-copy: #20394c;
+    --desktop-accent: #00ad9a;
+    --desktop-line: 1px solid rgb(95 145 168 / 22%);
+    --desktop-raised: 0 6px 14px rgb(15 79 106 / 13%), 0 2px 4px rgb(15 79 106 / 8%);
+    --desktop-paper: linear-gradient(165deg, #fff 45%, #f9fcfd 100%);
+    --desktop-mint: linear-gradient(170deg, #ccfbf6, #a5ece0);
+    --desktop-tile: linear-gradient(150deg, #dffbf1, #b8f0df);
+    --desktop-button: linear-gradient(155deg, #03344f, #012a42);
+    --desktop-transition: var(--duration-interaction) var(--timing-function);
+  }
+}
+
+/* When text is enlarged, give the title its own line below both controls. */
+@container workspace (inline-size < 38rem) {
+  .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--toolbar-height), auto);
+    margin-inline-end: 0;
+  }
+
+  .page-heading .tag {
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-inline-size: calc(100% - var(--desktop-control) - var(--space-3));
+  }
+
+  .page-heading .plain { grid-area: auto; }
+  .page .daily-summary { gap: 0 var(--space-4); }
 }

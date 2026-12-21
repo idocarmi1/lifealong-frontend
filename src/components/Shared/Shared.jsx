@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 const symbols = {
   pill: <path d="m4 12 8-8a5.65 5.65 0 0 1 8 8l-8 8a5.65 5.65 0 0 1-8-8Zm4-4 8 8" />,
   report: <path d="M5 4h10M5 9h7M5 14h4M11 20l1-4 8-8 3 3-8 8-4 1Z" />,
+  pencil: <path d="m3 21 1-5L17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20Zm11-15 4 4"/>,
   pain: <path d="M2 12h5l3-8 4 16 3-8h5" />,
   list: <path d="M4 6h1m4 0h12M4 12h1m4 0h12M4 18h1m4 0h12" />,
   info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></>,

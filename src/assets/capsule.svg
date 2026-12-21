@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#d6e9e7"/>
+      <stop offset=".23" stop-color="#fff"/>
+      <stop offset=".53" stop-color="#f8ffff"/>
+      <stop offset="1" stop-color="#abc6c3"/>
+    </linearGradient>
+    <linearGradient id="cap" x2="0" y2="1">
+      <stop stop-color="#05bca0"/>
+      <stop offset=".23" stop-color="#16d6ae"/>
+      <stop offset=".6" stop-color="#009c84"/>
+      <stop offset="1" stop-color="#006354"/>
+    </linearGradient>
+    <radialGradient id="glint">
+      <stop stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-45 24 24)">
+    <rect x="1" y="14" width="46" height="20" rx="10" fill="url(#shell)"/>
+    <path d="M24 14h13a10 10 0 0 1 0 20H24q2-10 0-20Z" fill="url(#cap)"/>
+    <ellipse cx="38" cy="19" rx="6" ry="3" fill="url(#glint)"/>
+  </g>
+</svg>
