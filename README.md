@@ -1,106 +1,182 @@
-# LifeAlong
+<h1 align="center">LifeAlong</h1>
 
-**A Hebrew, right-to-left frontend for reviewing a daily medication schedule and practicing intake and pain reporting.**
+<p align="center"><strong>Live alongside illness without letting it define your life.</strong></p>
 
-[Preview](#application-preview) · [System plan](#high-level-architecture) · [Run locally](#run-locally) · [Try the demo](#review-a-complete-interaction) · [Engineering guides](#engineering-guides)
+<p align="center">
+  A Hebrew-first frontend demo for people managing ongoing treatment, starting with oncology care.
+</p>
 
-## Why LifeAlong
+<p align="center">
+  <code>React&nbsp;19</code> <code>Vite&nbsp;8</code> <code>React&nbsp;Router&nbsp;7</code> <code>Hebrew&nbsp;RTL</code> <code>Responsive&nbsp;CSS</code>
+</p>
 
-*Which intakes have I already recorded today?* When treatment spans days and nights, it can be hard to recall the last intake, the purpose of a medication or what to report later. LifeAlong aims to make the daily routine easier to follow for Hebrew-speaking people managing ongoing treatment, initially in oncology. Clear labels and adjustable text help people with different levels of digital confidence.
+<p align="center">
+  <a href="#application-preview">Screens</a> ·
+  <a href="#getting-started">Run locally</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#quality-assurance">Quality</a> ·
+  <a href="#engineering-documentation">Engineering guides</a>
+</p>
 
-This frontend shows a fixed day with two planned medications and one recorded intake. The dashboard distinguishes a personal report from a documented instruction. The second medication illustrates what happens when its purpose is missing.
+[![Today Dashboard in Hebrew with a navy sidebar, text-size control, lake banner, 50% intake ring, two medication cards and quick actions](docs/screenshots/dashboard-desktop.png)](docs/screenshots/dashboard-desktop.png)
 
-> **Use fictional data only.** Both forms simulate submission and retry. They never send or save reports, change the daily totals or provide medical advice. No account, credentials or environment file are needed.
+## Product overview
+
+During a long course of treatment, even a simple question can take time to answer. *Did I already take this medication today?* LifeAlong puts the recorded time and quantity beside each medication’s purpose and source. Patients can review the day without reconstructing it from memory or checking several lists. Large controls, plain Hebrew and adjustable text support people with different levels of digital confidence.
+
+**Frontend demo · fictional data only.** The example day has two medications and one recorded intake. The forms simulate saving and retrying. They never send or store a report, change the daily totals or recommend a dose. Recorded quantities describe past entries. They cannot establish whether another dose is safe.
+
+## Current features
+
+**[Today Dashboard](src/pages/TodayDashboard.jsx)** · `/dashboard`<br>
+Review the daily count, purpose, source, last intake and elapsed time. Try `/dashboard?demo=empty` to see the empty state.
+
+**[My Medications](src/pages/MyMedications.jsx)** · `/medications`<br>
+Inspect example instructions and three history entries. `/medications#history` focuses a section on this screen. Add and edit controls explain the demo limits.
+
+**[Record Medication Intake](src/pages/RecordMedicationIntake.jsx)** · `/intake`<br>
+Select a medication, quantity, unit, date and time. Open `/intake?med=a` to start with the first example selected.
+
+**[Pain Tracking](src/pages/PainTracking.jsx)** · `/pain`<br>
+Report pain intensity from 0 to 10, location and onset. Describe symptoms in optional notes. The rating is a personal report with no diagnostic meaning.
+
+History belongs to My Medications. All four routes share Hebrew right-to-left navigation and keyboard focus management. Both forms validate entries inline. The layout adapts to mobile and desktop widths.
 
 ## Application preview
 
-Chromium captures from the production build. Select a mobile image for the original 390 px view or open the 1440 px desktop view to see the full page.
+Select any image for the original PNG. These Chromium captures use the production build, default demo data and 100% text size.
 
-| Today Dashboard | My Medications | Record Medication Intake | Pain Tracking |
-| :---: | :---: | :---: | :---: |
-| [![Daily summary and medication status](docs/screenshots/dashboard-mobile.png)](docs/screenshots/dashboard-mobile.png) | [![Medication details and source](docs/screenshots/medications-mobile.png)](docs/screenshots/medications-mobile.png) | [![Medication selection and quantity fields](docs/screenshots/intake-mobile.png)](docs/screenshots/intake-mobile.png) | [![Pain scale and location field](docs/screenshots/pain-mobile.png)](docs/screenshots/pain-mobile.png) |
-| [Desktop](docs/screenshots/dashboard-desktop.png) | [Desktop](docs/screenshots/medications-desktop.png) | [Desktop](docs/screenshots/intake-desktop.png) | [Desktop](docs/screenshots/pain-desktop.png) |
+### Desktop
 
-## High-level architecture
+The desktop layout starts at 1024 px. The captures start at 1586 × 992 and include the full page where it extends below the window.
 
-**Planned MVP.** The diagram shows how a future release could serve the React app through Vercel, authenticate patients with Supabase Auth and use PostgreSQL row-level security to restrict access to each patient's records.
+| Today Dashboard | My Medications |
+| :---: | :---: |
+| [![Today with recorded and unrecorded medication cards and a circular summary](docs/screenshots/dashboard-desktop.png)](docs/screenshots/dashboard-desktop.png) | [![Two medication detail cards with sources, actions and intake history below](docs/screenshots/medications-desktop.png)](docs/screenshots/medications-desktop.png) |
 
-![Planned LifeAlong architecture showing the GitHub to Vercel deployment path, Hebrew React interface, Supabase authentication and API, and PostgreSQL access policies.](docs/architecture/lifealong-architecture.svg)
+| Record Medication Intake | Pain Tracking |
+| :---: | :---: |
+| [![Desktop intake form with medication choices, quantity, unit, date and time](docs/screenshots/intake-desktop.png)](docs/screenshots/intake-desktop.png) | [![Desktop pain form with an eleven-point intensity scale, location, onset and notes](docs/screenshots/pain-desktop.png)](docs/screenshots/pain-desktop.png) |
 
-**Current course demo.** The four screens run in the browser with fictional data. Sign-in, cloud storage, sleep tracking, the combined timeline and automatic deployment are future work. See the [implemented frontend and navigation diagrams](docs/architecture.md) for what you can test today.
+### Mobile
 
-## Run locally
+Each image shows the initial 390 × 844 viewport. Scroll the content between the header and bottom navigation to reach the rest of each screen.
 
-Use Node.js 24 and npm 11 to match the development checks. From the directory containing `package.json`, run the following commands.
+| Today Dashboard | My Medications |
+| :---: | :---: |
+| [![Mobile Today with a progress bar and the first medication card](docs/screenshots/dashboard-mobile.png)](docs/screenshots/dashboard-mobile.png) | [![Mobile medication list with the first example's details and instructions](docs/screenshots/medications-mobile.png)](docs/screenshots/medications-mobile.png) |
+
+| Record Medication Intake | Pain Tracking |
+| :---: | :---: |
+| [![Mobile intake form with two medication choices and stacked fields](docs/screenshots/intake-mobile.png)](docs/screenshots/intake-mobile.png) | [![Mobile pain report with numbered choices and a location field](docs/screenshots/pain-mobile.png)](docs/screenshots/pain-mobile.png) |
+
+## Design system and accessibility
+
+- [198 unique CSS custom properties](src/styles/globals.css) define the palette, typography, spacing, interaction states and SVG presentation. Six local Heebo font files cover Hebrew and Latin.
+- The same navigation links form a bottom bar on mobile and a right-hand sidebar on desktop. A progress bar and a circular indicator represent the same recorded count.
+- **נגישות** adjusts text from 100% to 200% in five steps. Text size is the only preference the app writes to local storage.
+- Keyboard focus follows route changes, anchors and invalid fields. The text dialog returns focus on close. Reduced-motion settings remove animation and transition durations.
+
+See the [design system](DESIGN.md) for component rules and responsive behavior.
+
+## Architecture
+
+**Current frontend.** Vite builds a React application. React Router selects the page inside a shared shell. CSS controls layout and presentation. [Fictional records](src/data/demo.js) supply the examples. Form values stay in the browser while a report is open.
+
+**Planned MVP.** The diagram describes a future deployment on Vercel with Supabase Auth, an authenticated Supabase API and PostgreSQL. Row Level Security would restrict access at the database level. These services and the additional screens in the diagram are outside the running demo.
+
+[![Planned MVP architecture showing deployment, the Hebrew RTL client and Supabase Cloud with PostgreSQL access policies](docs/architecture/lifealong-architecture.svg)](docs/architecture/lifealong-architecture.svg)
+
+[Explore the implemented components, routes and reporting flow](docs/architecture.md)
+
+## Technology stack
+
+| Technology | Version | Purpose |
+| --- | --- | --- |
+| React and React DOM | 19.3.1 | Render reusable JSX components and handle local state. |
+| React Router DOM | 7.18.8 | Coordinate routes, selections, fragments and browser history. |
+| Vite | 8.4.4 | Serve development builds and bundle the production frontend. |
+| JavaScript and CSS | ES modules and native CSS | Implement form behavior, design tokens, layout and motion. |
+| ESLint | 10.17.0 | Check JavaScript, React hooks and refresh rules with zero warnings allowed. |
+
+[Package versions and scripts](package.json) · [Dependency lockfile](package-lock.json)
+
+## Quality assurance
+
+The [6K.1 review](docs/testing.md#stage-6k1-results) used Chromium on Linux during development. ESLint and the production build passed.
+
+| Local check | Result |
+| --- | --- |
+| Responsive layouts | 340/340 across four screens, 17 window sizes and five text settings |
+| Controlled visual comparisons | 80/80 with zero changed pixels |
+| Interaction states | 48/48 |
+| Form scenarios | 24/24 |
+| Anchor navigation | 24/24 |
+
+The browser checks ran outside this repository. The [test guide](docs/testing.md) covers manual reproduction, a native select rendering variation, a keyboard timeout on an earlier run and browser coverage limits.
+
+## Git workflow and DevSecOps
+
+Development takes place on [work](https://github.com/idocarmi1/lifealong-frontend/tree/work). Changes go through local quality checks, code review, approved commits and a [pull request](https://github.com/idocarmi1/lifealong-frontend/pulls) before an approved merge into [main](https://github.com/idocarmi1/lifealong-frontend/tree/main).
+
+[Commit history](https://github.com/idocarmi1/lifealong-frontend/commits/work/) · [Desktop review #3](https://github.com/idocarmi1/lifealong-frontend/pull/3) · [Git workflow](docs/git-workflow.md)
+
+The current process includes manual privacy review and file integrity checks. CI/CD, automated security scanning and deployment are [future work](docs/devsecops-roadmap.md).
+
+## Getting started
+
+Use Node.js 24 and npm 11 to match the development environment. The demo requires no account, credentials or environment file.
 
 ```sh
+git clone https://github.com/idocarmi1/lifealong-frontend.git
+cd lifealong-frontend
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The root path redirects to `/dashboard`.
+Open the local URL printed by Vite. The root URL redirects to `/dashboard`.
 
 | Command | Purpose |
 | --- | --- |
-| `npm ci` | Restore the dependency tree from the committed lockfile. |
-| `npm run dev` | Start the local Vite development server. |
-| `npm run lint` | Run ESLint with zero warnings allowed. |
-| `npm run build` | Generate optimized production assets in `dist/`. |
-| `npm run preview` | Serve the existing build locally after running the build command. |
+| `npm ci` | Restore dependencies from the lockfile in a clean install. |
+| `npm run dev` | Start the development server. |
+| `npm run lint` | Run ESLint. |
+| `npm run build` | Generate the production assets in `dist/`. |
+| `npm run preview` | Serve the latest production build locally after building. |
 
-## Explore the four screens
+### Reviewing the Development Branch
 
-| Screen and source | Route | What to try |
-| --- | --- | --- |
-| [Today Dashboard](src/pages/TodayDashboard.jsx) | `/dashboard` | Compare recorded quantities and last intake times. Try `/dashboard?demo=empty` for the empty state. |
-| [My Medications](src/pages/MyMedications.jsx) | `/medications` | Inspect details and sources. History in the bottom bar targets `/medications#history` on this same page. |
-| [Record Medication Intake](src/pages/RecordMedicationIntake.jsx) | `/intake` | Follow a medication card or use `/intake?med=b`. Changing the selection clears previous intake fields. |
-| [Pain Tracking](src/pages/PainTracking.jsx) | `/pain` | Use the dashboard shortcut. Select a self-reported intensity from 0 to 10, then enter location, date, time and optional notes. |
+The `work` branch contains changes in development or under review. To preview changes that have not yet reached `main`, switch branches in the cloned repository before installing dependencies. While [pull request #3](https://github.com/idocarmi1/lifealong-frontend/pull/3) is open, use `work` to preview the new desktop layout.
 
-## Review a complete interaction
+```sh
+git switch work
+npm ci
+npm run dev
+```
 
-1. On Today, choose the intake action on the second medication card.
-2. Submit the incomplete form. Focus moves to the first invalid field and a message appears beside it.
-3. Enter a fictional positive quantity and select the example unit. Type `03122026` and `1345`. Leave each field to see `03/12/2026` and `13:45`.
-4. Expand **בדיקת מצבי שמירה** (save scenarios), choose **ללא חיבור** (offline) and submit. The values remain visible. Activate retry to return to Today. The status explains why the count is still one of two.
-5. Open **נגישות** (accessibility) in the header, increase text size and press Escape. Reload to check that the preference persists when browser storage is available.
+### Try a report
 
-## Frontend architecture
+1. On Today, open the second medication's intake action. Submit with required fields empty to see focus move to the first error.
+2. Enter a fictional positive quantity and the demo unit. Type `03122026` and `1345`. Tab out to see `03/12/2026` and `13:45`.
+3. Open **בדיקת מצבי שמירה** and choose **ללא חיבור** (offline) or **טרם אושרה** (pending). Submit and check that the fields retain their values.
+4. Activate retry. Today shows a demo notice and still reports one of two. Repeat in normal mode or try the pain shortcut. Cancel returns without a completion notice.
 
-| Technology | Role in the current implementation |
-| --- | --- |
-| React 19 and JSX | Compose a shared shell, reusable cards and form controls with page-specific content. |
-| Vite 8 | Serve the development app and bundle JavaScript, CSS and local fonts. |
-| React Router 7 | Map browser locations to screens, medication selections and in-page destinations. |
-| CSS custom properties and Heebo | Apply the [design system](DESIGN.md) across responsive layouts using [global tokens](src/styles/globals.css) and [locally hosted fonts](src/assets/fonts/heebo/LICENSE.txt). |
-| ESLint 10 and npm | Check JavaScript and React usage and reproduce installs with the lockfile. |
-
-[App](src/App.jsx) keeps the navbar, text-size control and bottom navigation around the active page. [Shared components](src/components/) handle headings, actions, medication cards and report validation. The dashboard and medication views read [fictional examples](src/data/demo.js). A successful simulation passes a status flag back to Today.
-
-### Hebrew and accessibility
-
-The interface uses Hebrew RTL layout with left-to-right numeric fields for dates and times. The text-size dialog offers five steps from 100% to 200%. Navigation moves focus to a heading or a requested section. Invalid fields receive a linked inline error. Short displays allow the whole page to scroll.
-
-## Engineering guides
+## Engineering documentation
 
 | Guide | What it covers |
 | --- | --- |
-| [Development stages](docs/development-stages.md) | Trace the project from infrastructure and design tokens through four screens, review and public export. |
-| [Frontend architecture](docs/architecture.md) | Follow rendering, navigation, data flow and simulated form outcomes in two diagrams. |
-| [Git workflow](docs/git-workflow.md) | Keep reviewed work on `main` and prepare changes on `work` for validation, review and a pull request. |
-| [Testing and quality assurance](docs/testing.md) | Reproduce the 375 px and desktop checks, keyboard navigation, larger text, browser history, invalid dates, failure and retry. |
-| [DevSecOps roadmap](docs/devsecops-roadmap.md) | Compare current manual checks with proposed CI, security scanning and controlled delivery. |
+| [Design system](DESIGN.md) | Hebrew typography, color roles and responsive component behavior |
+| [Frontend architecture](docs/architecture.md) | Shared shell, route transitions, validation and data boundaries |
+| [Development stages](docs/development-stages.md) | Milestones and their public commits |
+| [Git workflow](docs/git-workflow.md) | Branches, pull requests and review decisions |
+| [Testing](docs/testing.md) | Recorded results, limitations and a manual checklist |
+| [DevSecOps roadmap](docs/devsecops-roadmap.md) | Current practices and proposed automation |
 
-## Limits and future work
+## Future roadmap
 
-Add and edit controls explain the demo boundaries. There is no backend or authentication. Only the text-size preference is written to local storage under `lifealong.textSize`. The demo cannot serve as a treatment record.
+The planned MVP adds account access, persistent medication and intake records, basic sleep and nighttime disturbance tracking, and a combined timeline. Reviewing events together would help patients describe their routine without inferring medical causation. Handling real records requires separate privacy, security and product review.
 
-Future work could automate the existing checks and broaden browser and assistive technology testing. Handling real patient information would require a separate privacy, security and product review.
+## Author
 
-## Author and course edition
-
-**Ido Carmi** is the sole developer and product owner. This edition documents Lesson 6 of the Vibe Coding course.
-
-The public baseline preserves 12 frontend changesets in development order, with their original author dates and commit subjects. A thirteenth commit added the original guide. The sanitized export uses a GitHub no-reply address, adapts contributor instructions and excludes private planning files and merge history. Its commit identifiers differ from the originals.
-
-See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for development guidance.
+**Ido Carmi** · Sole Founder, Product Owner & Developer<br>
+LifeAlong — Vibe Coding Course Project
