@@ -2,9 +2,9 @@
 
 [Project overview](../README.md) · [Git workflow](git-workflow.md) · [QA evidence](testing.md)
 
-These milestones organize the work retrospectively. They describe engineering goals, not a one-to-one record of branches or commits. The [public baseline](https://github.com/idocarmi1/lifealong-frontend/commits/5392b1a07fde620b337566239bd22da2099cb59a/) contains 12 development changesets and a publication guide. The first changeset, [`68c3f50`](https://github.com/idocarmi1/lifealong-frontend/commit/68c3f509ef4d3028a4b093bf7b54e2e40da89dbf), records the [design contract](../DESIGN.md).
+These milestones organize the work retrospectively. A milestone can span multiple commits, and one commit can publish several local stages. The [public baseline](https://github.com/idocarmi1/lifealong-frontend/commits/5392b1a07fde620b337566239bd22da2099cb59a/) contains 12 development changesets and a publication guide. The first changeset, [`68c3f50`](https://github.com/idocarmi1/lifealong-frontend/commit/68c3f509ef4d3028a4b093bf7b54e2e40da89dbf), records the [design contract](../DESIGN.md).
 
-Validation below identifies what can be checked in this edition. Current checks exercise the combined frontend. They do not establish that each historical commit was built independently.
+Validation below identifies what can be checked in this edition. Results apply to the revision identified in each review.
 
 ## Stage 1A — React and Vite Infrastructure
 
@@ -44,7 +44,7 @@ Validation below identifies what can be checked in this edition. Current checks 
 
 - **Goal and implementation.** Provide a consistent header with the English brand and Hebrew context in [Navbar](../src/components/Navbar/Navbar.jsx) and its [stylesheet](../src/components/Navbar/Navbar.css).
 - **Decision.** Keep the header outside the routed page. Isolate the English brand direction within the RTL document.
-- **Evidence.** Inspected the shared header in all eight [mobile and desktop captures](../README.md#application-preview).
+- **Evidence.** Inspected the shared header in all eight mobile and desktop captures from that review.
 
 ## Stage 2C — Footer, Bottom Navigation and Accessibility
 
@@ -88,6 +88,42 @@ Validation below identifies what can be checked in this edition. Current checks 
 
 Professional documentation prepared and validated against the approved public frontend baseline.
 
-- **Goal and implementation.** Connect the [README](../README.md), this history, [architecture](architecture.md), [workflow](git-workflow.md), [testing](testing.md) and [DevSecOps roadmap](devsecops-roadmap.md) with Mermaid and [Chromium captures](screenshots/).
+- **Goal and implementation.** Connect the [README](../README.md), this history, [architecture](architecture.md), [workflow](git-workflow.md), [testing](testing.md) and [DevSecOps roadmap](devsecops-roadmap.md) with Mermaid and Chromium captures. The [current gallery](../README.md#application-preview) reflects a later frontend revision.
 - **Decision.** Keep the screenshots and guides outside the application. Distinguish current controls from proposed automation.
 - **Evidence.** See [Stage 6A checks](testing.md#stage-6a-checks) for the validation scope and limits.
+
+## Stage 6B — Professional Documentation Publication
+
+Three commits published the work prepared in 6A. [`cf6694b`](https://github.com/idocarmi1/lifealong-frontend/commit/cf6694bad4cf05f52bad17f4ed845a0b22e42351) added the architecture and development history. [`c78b021`](https://github.com/idocarmi1/lifealong-frontend/commit/c78b021262d997fc92eabebefac21ce057d57af4) added the workflow, test guide and DevSecOps roadmap. [`6944e33`](https://github.com/idocarmi1/lifealong-frontend/commit/6944e3330fd69227153d7f2653672fdac5d975a8) updated the README and introduced eight screenshots. [Pull request #1](https://github.com/idocarmi1/lifealong-frontend/pull/1) merged those changes into `main` in [`1f963c5`](https://github.com/idocarmi1/lifealong-frontend/commit/1f963c57d868720c77a12daa0971a3dbc3503d0f).
+
+## Stage 6C — Planned Architecture Documentation
+
+[`d569df0`](https://github.com/idocarmi1/lifealong-frontend/commit/d569df0302c5a693e61b6ed7146acc85477c4bec) added the [planned MVP diagram](architecture/lifealong-architecture.svg) and explained the difference between the running frontend and the proposed services. The browser demo continued to use fictional records.
+
+## Stage 6D — CSS Design System Review
+
+The local review identified presentation values and responsive rules spread across component styles. Changes to six stylesheets were prepared and checked together. Stage 6E published this work.
+
+## Stage 6E — CSS Compliance Commit & Push
+
+[`6bb5f01`](https://github.com/idocarmi1/lifealong-frontend/commit/6bb5f013c8b718592147c7d531d68bdebd0b7f8f) centralized design tokens and responsive thresholds. [Pull request #2](https://github.com/idocarmi1/lifealong-frontend/pull/2) combined this commit with the Stage 6C documentation. Its merge into `main` is recorded in [`4c9c301`](https://github.com/idocarmi1/lifealong-frontend/commit/4c9c301f918ec05854a3d817ece4f5adae142b9c).
+
+The public history does not identify separate work for stages 6F or 6G. The next verified milestone is 6H.
+
+## Stage 6H — Responsive Desktop Experience
+
+Local development adapted the shared shell for a right-hand sidebar from 1024 px, kept bottom navigation on smaller screens and introduced a circular desktop summary. The same four routes and reporting flows served both layouts.
+
+## Stage 6I — Premium Desktop Design
+
+The next local iteration refined the sidebar, infinity mark, lake banner, medication cards and quick actions. The review compared the mobile views at the start and end of their scroll areas. Both 6H and 6I shipped together on the development branch in the next stage.
+
+## Stage 6J — Desktop Implementation Commit & PR
+
+[`5ac8bc3`](https://github.com/idocarmi1/lifealong-frontend/commit/5ac8bc36c33d0cc858049545efeca4a1b88b610b) records the combined desktop implementation. [Pull request #3](https://github.com/idocarmi1/lifealong-frontend/pull/3) opened from `work` to `main` for review. The desktop work preserved the mobile experience and existing routes.
+
+## Stage 6K.1 — Centralized CSS Design Tokens
+
+[`6ddacac`](https://github.com/idocarmi1/lifealong-frontend/commit/6ddacaca229804077b21d40546861957352b214a) moved 110 CSS declarations and 22 SVG presentation attributes to shared tokens and existing styles. The refactor retained the 98 original token values and brought the total to 198 unique names. It updated the same pull request. The [local checks](testing.md#stage-6k1-results) covered 340 layouts and 80 controlled visual comparisons.
+
+[Browse public commits](https://github.com/idocarmi1/lifealong-frontend/commits/work/) · [Review the branch workflow](git-workflow.md)
