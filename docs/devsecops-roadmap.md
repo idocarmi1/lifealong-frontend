@@ -2,16 +2,19 @@
 
 [Project overview](../README.md) · [Review workflow](git-workflow.md) · [Testing](testing.md)
 
-A frontend demonstration can expose information through a fixture, a screenshot, an old commit or a build artifact. For LifeAlong, a review therefore asks two questions. Does the change work for a Hebrew-speaking user? Is every file in the release appropriate for a public audience?
+A fixture, a screenshot, an old commit or a build artifact can disclose private information. LifeAlong reviews behavior and publication scope together. Every demonstration uses fictional records, including errors and retries.
 
 ## Current practices
 
 | Practice | How it works today | Limit |
 | --- | --- | --- |
 | Git and logical commits | The [public history](development-stages.md) separates infrastructure, shared controls, pages and integration. Reviewers can inspect each change. | History alone does not enforce approvals. |
+| Branches and pull requests | Develop on `work` and review changes against `main` through [public pull requests](git-workflow.md#branches-and-public-history). | Review and merge decisions are manual. |
 | Dependency management | [package-lock.json](../package-lock.json) records the dependency tree. `npm ci` restores it for clean checks. | A reproducible dependency can still contain a vulnerability. |
 | Lint and production build | Developers run [ESLint](../eslint.config.js) with zero warnings allowed and build with Vite. Reviewers inspect `dist/` for unexpected content. | A successful build cannot establish correct behavior or security. |
 | Manual checks and code review | Review the diff and untracked files, then check the relevant keyboard, form, navigation and layout scenarios in [the test guide](testing.md). | These checks depend on reviewer execution. |
+| Browser and visual regression checks | Compare the production build with approved images using the same viewport, text scale, fonts and example data. [The 6K.1 report](testing.md#stage-6k1-results) describes layout, pixel and interaction checks. | The comparison scripts were external to the repository. Coverage was limited to Chromium. |
+| File integrity | Compare SHA-256 values for reviewed source, local fonts and artwork with a known baseline. Recheck the exact staged paths. | A matching digest confirms byte equality. The baseline still requires review. |
 | Privacy-conscious publication | Only fictional [fixtures](../src/data/demo.js) and reviewed assets belong in the public edition. The baseline export excluded private plans, submission files and personal commit email addresses. | New changes require fresh inspection, including image content and history. |
 | Local resources and storage | [Heebo](../src/assets/fonts/heebo/) loads locally. Report fields stay in the browser. The text-size control stores one preference. | Local fonts avoid third-party font requests. This does not establish application-wide privacy compliance. |
 
@@ -19,7 +22,7 @@ A frontend demonstration can expose information through a fixture, a screenshot,
 
 ## Planned improvements
 
-The following proposals require separate approval. Stage 6A introduces no workflows, repository controls, environments or deployments.
+The following proposals require separate approval. This roadmap records future work. No automation, branch policies, environments or deployments are configured by this document.
 
 | Sequence | Proposed controls | What to verify before relying on them |
 | --- | --- | --- |

@@ -1,0 +1,461 @@
+/* Loaded by globals.css only at desktop widths. The document scrolls,
+   while the sidebar has its own scroll area for short windows. */
+.app-shell {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  block-size: auto;
+  min-block-size: 100dvh;
+  color: var(--desktop-copy);
+  background: var(--desktop-background);
+}
+
+.page :is(h1, h2, h3, b, dd, strong, legend, .plain, .quick, .info),
+.text-size-trigger {
+  color: var(--desktop-ink);
+}
+
+.page :is(.muted, dl, .page-heading p, .summary p) {
+  color: var(--desktop-copy);
+}
+
+.page .card,
+.text-size-trigger {
+  border: var(--desktop-line);
+  background: var(--desktop-paper);
+  box-shadow: var(--desktop-raised);
+}
+
+.page .card { border-radius: var(--space-6); }
+
+.page .action:not(.secondary),
+.text-size-controls button:not([aria-disabled="true"]) {
+  background: var(--desktop-button);
+  box-shadow: var(--desktop-button-shadow);
+  border-color: var(--color-transparent);
+}
+
+.page .action { border-radius: var(--space-4); }
+
+.page :where(.summary, .info):not(.success) {
+  background: var(--desktop-info-background);
+}
+
+.app-shell > main,
+.app-shell > .navbar {
+  grid-area: 1 / 2;
+}
+
+.app-shell > main {
+  /* The panoramic banner extends into the page padding on both sides. */
+  margin-inline: calc(var(--desktop-inset) - var(--space-2));
+  overflow: visible;
+  container: workspace / inline-size;
+}
+
+.navbar {
+  position: static;
+  place-self: start end;
+  margin-inline: var(--desktop-inset);
+  margin-block-start: var(--desktop-toolbar-top);
+  padding: 0;
+  border: none;
+  background: var(--clear-background);
+}
+
+.navbar .navbar__identity { display: none; }
+
+.text-size-trigger {
+  inline-size: var(--desktop-control);
+  min-block-size: calc(var(--touch-target) + var(--space-1));
+  font-size: var(--desktop-control-text);
+  font-weight: var(--font-weight-heading);
+  border-radius: var(--space-4);
+}
+
+.text-size-trigger svg {
+  inline-size: var(--desktop-icon);
+  block-size: var(--desktop-icon);
+}
+
+/* The last flexible item gives up space before a link can be obscured. */
+.footer {
+  grid-area: 1 / 1;
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  overflow: auto;
+  container-type: normal;
+  padding: var(--space-4) 0 0;
+  border: none;
+  background: var(--desktop-sidebar-background);
+  color: var(--color-on-primary);
+}
+
+.footer::after {
+  content: '';
+  pointer-events: none;
+  flex: 0 1 var(--desktop-waves-height);
+  margin-block-start: auto;
+  background: url('../assets/waves.webp') center bottom / 100% auto no-repeat;
+  mask-image: var(--desktop-waves-mask);
+}
+
+.footer .navbar__identity {
+  display: block;
+  flex: none;
+  margin-inline: var(--desktop-brand-inset);
+  padding-block-end: var(--space-4);
+  border-block-end: var(--desktop-sidebar-divider);
+  margin-block-end: calc(var(--space-8) + var(--stroke-strong));
+}
+
+.footer .navbar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: inherit;
+  font-size: var(--desktop-brand-size);
+  line-height: var(--desktop-compact-leading);
+  white-space: nowrap;
+}
+
+.navbar__brand svg {
+  display: block;
+  inline-size: var(--desktop-mark-width);
+  position: relative;
+  inset-block-start: var(--desktop-mark-offset);
+  min-inline-size: 0;
+}
+
+.footer .navbar__label {
+  display: block;
+  margin: 0;
+  font-size: var(--desktop-text);
+  line-height: var(--desktop-subtitle-leading);
+  color: var(--desktop-sidebar-subtitle);
+}
+
+.footer nav {
+  flex: none;
+  padding-inline: var(--space-3) var(--desktop-gap);
+  padding-block-end: var(--space-3);
+}
+
+.footer__items {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.footer__items a {
+  flex-direction: row;
+  justify-content: start;
+  gap: var(--desktop-nav-gap);
+  min-block-size: var(--desktop-action-min-height);
+  padding-inline: var(--desktop-nav-padding);
+  font-size: var(--desktop-prominent-text);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--desktop-body-leading);
+  border-radius: var(--space-4);
+  text-align: start;
+}
+
+.footer__items svg {
+  flex: none;
+  inline-size: var(--desktop-nav-icon-size);
+  block-size: var(--desktop-nav-icon-size);
+}
+
+.footer__items a[aria-current] {
+  color: var(--desktop-ink);
+  background: var(--desktop-nav-active-background);
+  border-radius: var(--space-4);
+  box-shadow: var(--desktop-nav-active-shadow);
+}
+
+.app-shell .page {
+  inline-size: 100%;
+  max-inline-size: none;
+  padding: var(--space-3) var(--space-2) var(--space-6);
+  gap: var(--desktop-gap);
+}
+
+/* Center the form independently of the full-width toolbar. */
+.page .report {
+  justify-self: center;
+  inline-size: min(100%, var(--form-width) + var(--space-4));
+}
+
+.report .cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--quick-min)), 1fr));
+}
+
+/* Leave room for the shared text-size control in the first row. */
+.page-heading {
+  margin-inline-end: calc(var(--desktop-control) + var(--space-8));
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-3);
+}
+
+.page-heading .row { display: contents; }
+
+.page-heading .tag {
+  grid-area: 1 / 2 / 3;
+  align-self: start;
+  margin-block-start: calc(var(--desktop-gap) + var(--stroke-strong));
+  padding: var(--space-2) var(--space-4);
+  color: var(--desktop-ink);
+  font-weight: var(--font-weight-heading);
+  background: var(--desktop-mint);
+  border-radius: var(--radius-card);
+  box-shadow: var(--desktop-badge-shadow);
+  font-size: var(--desktop-control-text);
+  line-height: var(--desktop-badge-leading);
+}
+
+.page .page-heading h1 {
+  font-size: var(--desktop-greeting-size);
+  line-height: var(--desktop-greeting-leading);
+  -webkit-text-stroke: var(--desktop-greeting-stroke);
+}
+
+.page-heading p {
+  grid-column: 1;
+  font-size: var(--desktop-label-size);
+  line-height: var(--desktop-body-leading);
+}
+
+.page-heading .plain { grid-area: 1 / 1; }
+.page .page-heading:has(.plain) h1 { font-size: var(--desktop-section-size); }
+
+.page .demo-time, .link-suffix,
+.daily-summary :is(.row b, progress, .summary-mobile) { display: none; }
+
+.page .daily-summary {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  gap: 0 var(--space-8);
+  margin-inline: var(--desktop-summary-outset);
+  padding: var(--desktop-gap) var(--space-8);
+  min-block-size: var(--desktop-summary-min-height);
+  border-radius: var(--space-6);
+  border: var(--desktop-summary-border);
+  background: var(--desktop-summary-background);
+  box-shadow: var(--desktop-summary-shadow);
+}
+
+.daily-summary::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: var(--desktop-lake-width);
+  font-size: var(--desktop-text);
+  border-radius: inherit;
+  pointer-events: none;
+  background: url('../assets/lake.webp') left center / cover no-repeat;
+  mask-image: var(--desktop-lake-mask);
+}
+
+.page .summary-ring {
+  display: grid;
+  grid-row: span 2;
+  inline-size: var(--desktop-ring-size);
+  aspect-ratio: 1;
+  color: var(--desktop-ring-track);
+  background: var(--desktop-ring-background);
+  box-shadow: var(--desktop-ring-shadow);
+  border-radius: var(--desktop-ring-radius);
+}
+
+.summary-ring > * { grid-area: 1 / 1; }
+.summary-ring svg { inline-size: 100%; }
+.summary-ring b { place-self: center; font-size: var(--desktop-prominent-text); }
+.daily-summary .row { align-self: end; }
+.daily-summary h2 {
+  font-size: var(--desktop-summary-title-size);
+  line-height: var(--desktop-summary-title-leading);
+}
+.daily-summary .summary-desktop {
+  display: block;
+  align-self: start;
+  padding-block-end: var(--space-2);
+  font-size: var(--desktop-summary-text-size);
+  font-weight: var(--font-weight-caption-label);
+  line-height: var(--desktop-summary-text-leading);
+}
+
+.page :is(.dashboard-medicines, .quick-report) { gap: var(--space-4); }
+.page :is(.dashboard-medicines, .quick-report) h2,
+.dashboard-medicines h3 {
+  font-size: var(--desktop-section-size);
+  line-height: var(--desktop-section-leading);
+  -webkit-text-stroke: var(--desktop-section-stroke);
+}
+
+.dashboard-medicines { margin-block-start: var(--stroke-strong); }
+.dashboard-medicines .plain { font-size: var(--desktop-detail-size); }
+.page :is(.dashboard-medicines, .quick-report, .quick-report + .info) .icon {
+  inline-size: var(--desktop-icon);
+  block-size: var(--desktop-icon);
+}
+
+.dashboard-medicines .cards {
+  gap: var(--desktop-gap);
+}
+
+.dashboard-medicines .card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: stretch;
+  padding: var(--desktop-medicine-padding);
+  gap: var(--space-1) var(--space-2);
+  padding-block-start: var(--space-4);
+}
+
+.dashboard-medicines .line { gap: var(--desktop-medicine-gap); }
+.page .tile,
+.page .quick .icon:first-child {
+  background: var(--desktop-tile);
+  box-shadow: var(--desktop-tile-shadow);
+}
+
+.dashboard-medicines .tile {
+  inline-size: var(--desktop-medicine-tile-width);
+  block-size: var(--desktop-medicine-tile-height);
+}
+
+.page .tile svg { display: none; }
+
+.page .tile::before {
+  content: '';
+  inline-size: var(--desktop-capsule-width);
+  block-size: var(--desktop-capsule-height);
+  background: url('../assets/capsule.svg?no-inline') center / contain no-repeat;
+  filter: var(--desktop-capsule-filter);
+}
+
+.dashboard-medicines .medicine-status { margin-inline-start: auto; }
+.dashboard-medicines .tag {
+  padding: var(--desktop-status-padding);
+  font-size: var(--desktop-status-size);
+  line-height: var(--desktop-status-leading);
+  border-radius: var(--radius-card);
+  box-shadow: var(--desktop-status-shadow);
+}
+
+.dashboard-medicines .success { background: var(--desktop-status-recorded); }
+.dashboard-medicines .neutral {
+  background: var(--desktop-status-unrecorded);
+  color: var(--desktop-ink);
+}
+
+.dashboard-medicines .line .muted,
+.dashboard-medicines .action .icon:first-child { display: none; }
+.dashboard-medicines .action .icon:last-child,
+.medicine-source span { display: inline; }
+.dashboard-medicines .medicine-source {
+  order: 1;
+  inline-size: 100%;
+  font-size: var(--desktop-medicine-source-size);
+  line-height: var(--line-height-supporting-body);
+  padding-block-end: var(--space-1);
+  text-wrap: pretty;
+}
+
+.dashboard-medicines dl {
+  order: 2;
+  inline-size: 100%;
+  border-block-start: var(--rule);
+  padding: var(--space-1) var(--space-1) var(--space-4);
+  font-size: var(--desktop-detail-size);
+  line-height: var(--desktop-body-leading);
+}
+
+.dashboard-medicines .action {
+  order: 3;
+  align-self: end;
+  padding-block: calc(var(--space-3) - var(--stroke));
+  inline-size: 100%;
+  gap: var(--space-6);
+  font-weight: var(--font-weight-heading);
+  font-size: var(--desktop-medicine-action-size);
+  line-height: var(--desktop-compact-leading);
+}
+
+.page .shortcuts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--desktop-shortcut-min-width)), 1fr));
+  gap: var(--desktop-gap);
+}
+.page .quick {
+  padding: calc(var(--space-3) - var(--stroke)) var(--space-4);
+  min-block-size: var(--desktop-action-min-height);
+  border-radius: var(--desktop-gap);
+  font-size: var(--desktop-label-size);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--desktop-body-leading);
+  gap: var(--desktop-shortcut-gap);
+}
+.page .shortcuts .quick .icon:first-child {
+  inline-size: calc(var(--desktop-icon) + var(--desktop-gap));
+  block-size: calc(var(--desktop-icon) + var(--space-3));
+  padding: var(--desktop-shortcut-icon-padding);
+  border-radius: var(--radius-card);
+}
+
+.quick-report + .info {
+  margin-block-start: var(--space-2);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--desktop-notice-padding);
+  font-size: var(--desktop-text);
+  line-height: var(--desktop-body-leading);
+  border-radius: var(--desktop-gap);
+}
+
+/* Motion never affects the layout or the text value of the counter. */
+@keyframes desktop-enter {
+  from { opacity: var(--desktop-entry-opacity); }
+}
+
+@keyframes fill-intake {
+  from { stroke-dasharray: 0 100; }
+}
+
+.page > * {
+  animation: desktop-enter var(--duration-surface-max) var(--timing-function);
+}
+
+.summary-ring circle:last-of-type {
+  animation: fill-intake var(--duration-surface-max) var(--timing-function);
+}
+
+.app-shell :is(a, button, summary) {
+  transition: var(--desktop-interactive-transition);
+}
+
+.page :is(.action, .quick):is(:hover, :focus-visible),
+.text-size-trigger:is(:hover, :focus-visible) {
+  box-shadow: var(--desktop-interactive-shadow);
+}
+
+.footer__items a:is(:hover, :focus-visible) {
+  background-color: var(--desktop-nav-hover);
+  text-decoration: var(--interactive-decoration);
+  text-underline-offset: var(--space-1);
+}
+
+.page .plain:is(:hover, :focus-visible) {
+  text-decoration: var(--interactive-decoration);
+  text-underline-offset: var(--space-1);
+}
+
+.app-shell :is(a, button):active { filter: var(--desktop-pressed-filter); }

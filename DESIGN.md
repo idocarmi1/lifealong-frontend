@@ -2,46 +2,60 @@
 name: "LifeAlong — Calm Clinical Care"
 description: "Authoritative design system for LifeAlong: accessible, calm, Hebrew-first RTL healthcare interface."
 version: "1.0"
-status: "Aligned with Vibe Coding Lesson 5"
+status: "Approved responsive design system for the public frontend"
 ---
 
 # LifeAlong Design System
 
 ## 1. Purpose and source of truth
 
-This document is the visual design contract for the LifeAlong frontend. All screens and reusable UI components must follow these rules.
+This contract defines visual and accessibility requirements for the Hebrew-first LifeAlong frontend. The [product overview](README.md#product-overview) defines the problem. The [architecture guide](docs/architecture.md) describes the four routes and their behavior.
 
-### Product and design boundaries
+### Reading the contract
 
-- The product architecture and approved product requirements define **what the application does**.
-- The approved site map, navigation flow, and wireframes define **which screens exist, what each screen contains, and how users move between them**.
-- This document defines **how those approved screens and components look and behave visually**.
-- Do not change screen structure, navigation, product scope, or medical logic as a design improvement.
-- Do not add features or medical alerts that are not explicitly approved.
-- Use fictional demonstration data only. Never use real patient information in development, screenshots, or examples.
+When a visual reference conflicts with an explicit design requirement, the requirement takes precedence. Apply the shared rules at every width and use the layout-specific values below for typography, spacing, shape and elevation.
 
-### Conflict-resolution rule
+- Preserve screen structure, navigation, medical boundaries and the purpose of each primary action.
+- Use fictional examples throughout development, testing and documentation.
+- Bring conflicts to the product owner before changing a value, interaction or requirement.
 
-This version reconciles the Stitch-generated design system with the explicit design values in Vibe Coding Lesson 5.
+### Approved Responsive Design System
 
-Where a value conflicted, the explicit Lesson 5 specification is used for the course-aligned implementation:
-- Heading: 24px / Bold 700.
-- Body: 18px / Regular 400.
-- Caption and label: 16px / Medium 500.
-- Input radius: 8px.
-- Card and button radius: 12px.
-- Primary button: deep navy with white text.
-- Secondary button: light surface or teal outline.
+LifeAlong has two approved layouts within one design system. The original mobile layout and the desktop experience developed in stages 6H and 6I share the same screens, actions and clinical boundaries. The [responsive frontend at `6ddacac`](https://github.com/idocarmi1/lifealong-frontend/commit/6ddacaca229804077b21d40546861957352b214a) uses the 26 original palette colors alongside desktop-specific tokens.
 
-The Stitch palette and overall calm clinical visual direction are retained.
+| Design element | Mobile and smaller layouts · below 1024px | Desktop · from 1024px |
+| --- | --- | --- |
+| Navigation | Bottom navigation with four destinations | Right-hand sidebar with the same four destinations |
+| Daily summary | Linear progress bar and recorded count | Circular progress indicator and recorded count on a panoramic lake banner |
+| Surfaces | Light surfaces with subtle borders and shadows | Deep navy and teal, layered shadows, approved gradients and decorative artwork |
+| Card radius | 12px | 24px |
+| Button radius | 12px | 16px for page actions |
+| Typography | Base Heebo scale with a 24px heading at 100% | Responsive Heebo scale for the dashboard greeting and secondary page headings |
+| Spacing | Base spacing scale with 16px page margins | 20px desktop gap and responsive card padding |
 
-If a future change conflicts with this document, do not silently choose a new value. Explain the conflict and request approval before changing the design contract.
+Both layouts preserve Hebrew RTL reading order, a 16px minimum text size, keyboard navigation and visible focus, text scaling from 100% to 200%, and reduced-motion support.
+
+### Token architecture
+
+[globals.css](src/styles/globals.css) defines **198 unique CSS custom properties**. There are 114 names defined on `:root` and 84 additional names scoped to the desktop shell. Two reduced-motion overrides and one sidebar focus override reuse existing names. The source file holds the complete definitions.
+
+| Token family | Examples | Use |
+| --- | --- | --- |
+| Brand, surface, text and status | `--color-primary`, `--color-on-surface`, `--color-error-container` | Pair foregrounds with their intended surfaces. |
+| Type and accessibility | `--font-size-body`, `--text-scale`, `--scaled-root-size`, `--focus-ring` | Scale readable text and identify keyboard focus. |
+| Spacing, borders and depth | `--space-4`, `--radius-input`, `--rule`, `--shadow-card` | Keep component dimensions and elevation consistent. |
+| Forms and feedback | `--input-border`, `--choice-selected-shadow`, `--error-marker` | Distinguish selection, validation and interaction states. |
+| Desktop layout and navigation | `--sidebar-width`, `--desktop-gap`, `--desktop-nav-active-background` | Size the workspace and indicate the current destination. |
+| Dashboard and medication cards | `--desktop-summary-background`, `--desktop-ring-size`, `--desktop-status-recorded` | Style the daily summary and recorded state. |
+| SVG and motion | `--brand-mark-start`, `--progress-midpoint`, `--duration-surface-max` | Share gradient colors and transition timing. |
+
+Choose an existing token by meaning before adding one. Define new fixed presentation values in the global stylesheet. Keep geometry in SVG paths, layout mechanics in component styles and supported literal thresholds in media and container queries. React sets `--text-scale` from the user's preference.
 
 ## 2. Design principles
 
-LifeAlong is a calm, trustworthy, accessible digital health companion, initially designed for people managing ongoing oncology treatment.
+LifeAlong is a calm, trustworthy, accessible digital health companion for people managing ongoing conditions, initially focused on oncology care.
 
-The interface must:
+Apply these principles across the interface.
 - Feel calm, respectful, reassuring, and clinically credible.
 - Be easy to understand for older adults and people with limited digital confidence.
 - Prioritize legibility, clear hierarchy, and simple actions.
@@ -92,18 +106,24 @@ Use the following tokens consistently. Do not introduce one-off colors without a
 
 ### Color usage rules
 
-- Primary actions use `primary` with `on-primary` text.
-- Secondary actions use a light surface or a teal outline; do not make teal the default primary-button fill.
+- Mobile primary actions use `primary` with `on-primary` text. Desktop page actions use the approved desktop surface and text tokens.
+- Secondary actions use a light surface or a teal outline. Do not make teal the default primary-button fill.
 - Use teal and tertiary colors for selected states, supportive emphasis, and progress—not as decoration everywhere.
 - Use semantic success and error colors only for their stated meanings.
-- Do not communicate status by color alone; include text or an icon as well.
+- Do not communicate status by color alone. Include text or an icon as well.
 - Maintain sufficient contrast for every actual foreground/background pairing. Do not assume that every palette color is suitable for text on every surface.
+
+### Desktop colors and gradients
+
+The sidebar runs from deep navy `#002036` to `#013147`. White navigation text and a pale teal subtitle sit on this surface. The active link uses a mint gradient, a teal edge and dark ink. The edge marks the current location. The link also carries `aria-current`. Keep decorative accents out of clinical feedback.
+
+The workspace uses a light layered background. The banner, cards, status badges and primary actions have separate surface tokens. The recorded state combines a check, a time and a green surface. The unrecorded state combines a clock, a label and a neutral surface. Preserve the text in both cases.
 
 ## 4. Typography
 
-**Heebo** is the only typeface used throughout the application.
+**Heebo** is the primary typeface. Six [local WOFF2 files](src/assets/fonts/heebo/) cover Hebrew and Latin at weights 400, 500 and 700. Unicode ranges choose the subset. `font-display: swap` allows the Arial and sans-serif fallbacks while fonts load. The [font license](src/assets/fonts/heebo/LICENSE.txt) covers the bundled typeface.
 
-### Required typography roles
+### Base typography roles
 
 | Role | Font | Size | Weight | Line height |
 |---|---|---:|---:|---:|
@@ -114,30 +134,46 @@ Use the following tokens consistently. Do not introduce one-off colors without a
 
 Additional hierarchy may use Heebo at 20px or 22px, provided it does not reduce the required readability or create inconsistent screen hierarchy.
 
+### Responsive desktop typography
+
+The base roles assume a 16px root size. On desktop, `--desktop-text` scales with viewport width and the user's text setting, bounded by the body and heading sizes. The dashboard greeting uses `--desktop-greeting-size` (2.22 times that scale) and secondary page headings use `--desktop-section-size` (1.5 times that scale).
+
+At **1586 × 992** and **100% text**, CSS computes **53.28px** for the dashboard greeting and **36px** for secondary page headings. These sizes can change with the viewport and text setting. Preserve the 16px readability minimum and the heading hierarchy at every size.
+
 ### Typography rules
 
 - No text smaller than 16px in the patient-facing interface.
 - Use clear hierarchy: page heading, section heading, field label, value, supporting explanation.
-- Labels must be visible above inputs; do not rely on placeholders as the only label.
+- Labels must be visible above inputs. Do not rely on placeholders as the only label.
 - Use `font-variant-numeric: tabular-nums` for times and dates where it improves alignment.
 - Use a consistent Israeli date format: `DD/MM/YYYY`.
 - Use 24-hour time format: `HH:MM`.
-- Avoid long paragraphs; break instructions into short, readable sentences.
+- Avoid long paragraphs. Break instructions into short, readable sentences.
 
 ## 5. Layout, spacing, and responsive behavior
 
 ### Responsive approach
 
-- Mobile-first design.
+- Mobile-first design. Use the [actual captures](README.md#application-preview) to review both layouts.
 - Reference viewport: 390px wide.
 - Single-column layout on narrow screens.
 - All screens use Hebrew language and right-to-left direction.
 - Use `lang="he"` and `dir="rtl"` at the application level, with explicit direction handling for mixed Hebrew/English content where necessary.
 - Content must remain usable on larger screens without stretching text into excessively wide lines.
 
+### Layout behavior
+
+| Condition | Current behavior |
+| --- | --- |
+| Below 1024 px | The top bar holds the brand and text-size control. The main region normally scrolls between the header and bottom navigation. The footer accounts for the device safe area. |
+| Narrow navigation container | Below 18em of available inline space, the four destinations wrap into two columns. |
+| Short mobile window | The shell lets the document scroll and releases the sticky header so the main area stays reachable. The exact height conditions live in `globals.css`. |
+| From 1024 px | The document scrolls. The same footer navigation becomes a sticky right sidebar with its own scroll area. The accessibility control stays at the top of the content column. |
+| Desktop workspace below 38rem | The heading moves below the toolbar controls. Card and form grids adapt to the available width as text grows. |
+
 ### Spacing scale
 
-The base spacing unit is 4px. Use the following standard spacing values:
+The spacing scale uses a 4px base unit.
 
 | Token | Value | Typical use |
 |---|---:|---|
@@ -149,7 +185,8 @@ The base spacing unit is 4px. Use the following standard spacing values:
 | `space-8` | 32px | Major layout separation |
 | `space-10` | 40px | Section separation |
 
-Rules:
+### Spacing guidance
+
 - Standard horizontal page margin: 16px on mobile.
 - Separate cards and form groups by 16px–24px.
 - Use 4px only for small optical adjustments, not as the default gap between major elements.
@@ -157,7 +194,7 @@ Rules:
 
 ## 6. Shape, borders, and elevation
 
-### Border radius
+### Base border radii
 
 | Element | Radius |
 |---|---:|
@@ -167,7 +204,7 @@ Rules:
 | Buttons | 12px |
 | Full navigation pills, if used | 9999px |
 
-### Borders and shadows
+### Base borders and shadows
 
 - Cards use a white surface, a subtle `outline-variant` border where needed, and 16px internal padding.
 - Use a subtle ambient shadow: `0 2px 8px rgba(21, 59, 91, 0.06)`.
@@ -175,19 +212,27 @@ Rules:
 - Do not use glassmorphism, heavy drop shadows, decorative accent stripes, or excessive gradients.
 - Inputs must have a visible boundary and a clear focus state.
 
+### Desktop sizing and elevation
+
+The [desktop stylesheet](src/styles/desktop.css) uses 24 px corners on cards and the banner, and 16 px on page actions. Dashboard card padding adapts from the 16 px base to the desktop gap. The desktop gap is the sum of the 16 px and 4 px spacing tokens. Raised surfaces use a light two-layer shadow. Active navigation, hover feedback and the capsule illustration each have a separate shadow token.
+
+Apply these desktop values from 1024px. Keep the base card and button radii on smaller screens. Use the approved gradients and shadows only on their designated surfaces.
+
 ## 7. Component styling
 
 ### Buttons
 
 - Minimum height: 48px.
 - Minimum touch target: 48px in both dimensions where practical.
-- Primary button: `primary` background with `on-primary` text.
+- Follow the primary action colors for the active layout in section 3.
 - Secondary button: light background or transparent background with a teal outline and readable dark text.
 - Use concise Hebrew action labels that describe the action, such as "שמירת דיווח", "ביטול", or "תיעוד נטילה".
 - Provide visible hover, pressed, focus, disabled, and loading states where applicable.
 - Do not rely on color alone to communicate a button's state.
 
 ### Cards
+
+The following rules apply to mobile and smaller layouts. Section 6 defines the approved desktop sizing and elevation.
 
 - White background on the `surface` canvas.
 - 12px radius.
@@ -216,8 +261,8 @@ Rules:
 
 ### Navigation
 
-- Use a fixed bottom navigation on mobile.
-- Four primary navigation areas, consistent with the approved course design:
+- Keep bottom navigation visible during ordinary mobile scrolling. Allow document scrolling in short windows as described in section 5.
+- Keep the four approved navigation areas in this order.
   1. היום
   2. תרופות
   3. תיעוד
@@ -227,13 +272,28 @@ Rules:
 - Keep labels readable and touch targets large.
 - Do not add destinations or change navigation behavior without product approval.
 
+The [same four links](src/components/Footer/Footer.jsx) appear in both layouts. History moves to a section of My Medications. Pain Tracking is reached from Today and marks Record as the current location. A visible keyboard outline uses navy on light surfaces and white in the sidebar.
+
+### Daily summary and artwork
+
+- The mobile summary uses a labeled native progress bar. The desktop summary uses a panoramic lake banner and an SVG ring. Both count the fictional medications marked as recorded. The count conveys no clinical target or permission to take medication.
+- Keep the desktop count in text. The ring and its percentage are hidden from assistive technology to avoid a duplicate announcement.
+- [Lake](src/assets/lake.webp), [waves](src/assets/waves.webp) and [capsule](src/assets/capsule.svg) are local decorative assets applied by CSS. The [landscape illustration](src/assets/landscape.svg) is retained separately and is unused in the current four views.
+- The infinity mark is inline SVG in [Brand](src/components/Navbar/Navbar.jsx). Use its existing gradient and path. The mobile header shows the wordmark. The sidebar shows the mark and wordmark together.
+
+### Text size and feedback
+
+The [text-size dialog](src/components/TextSizeControl/TextSizeControl.jsx) offers 100%, 125%, 150%, 175% and 200%. Keep the value visible, identify limits with `aria-disabled` and return focus to the trigger on close. Tab and Shift+Tab cycle inside the open dialog. Only the size preference is stored. If storage is unavailable, the current session retains the selection in memory.
+
+Hover and keyboard focus provide visible feedback. Pressed actions change appearance briefly. Underlined, bold labels reinforce selected pain values. Keep inline errors associated with the first invalid control and preserve valid entries during retry. The pending scenario simulates an unconfirmed save, with an explicit retry action.
+
 ## 8. Motion and interaction
 
 - Motion is minimal, calm, and purposeful.
 - Button and focus state transitions: 120ms, `ease-out`.
 - Surface entry transitions: up to 200ms, used sparingly.
 - No looping animations, pulsing indicators, or decorative motion.
-- Respect `prefers-reduced-motion`.
+- Respect `prefers-reduced-motion`. In this implementation both duration tokens become zero. Desktop entry and ring animations play once when motion is enabled.
 - Every interactive element must have a visible focus state and a clear action outcome.
 
 ## 9. Hebrew content and clinical boundaries
@@ -247,11 +307,11 @@ Rules:
 
 ### Medical information display
 
-Clearly distinguish between:
+Keep these two sources of information distinct.
 - `דיווח מטופלת בלבד` — information entered or reported by the patient.
 - `הוראה רפואית כפי שתועדה` — a medical instruction recorded in the system.
 
-Additional rules:
+Apply the following rules to clinical content.
 - If a medication purpose was not entered, display `לא הוזנה`.
 - Never invent medication instructions, dosages, schedules, or clinical recommendations.
 - Never recommend changing, skipping, or stopping medication.
@@ -264,7 +324,7 @@ Additional rules:
 
 The visual layer must preserve the approved wireframe structure and navigation flow.
 
-For each screen:
+Apply the same review criteria to all four screens.
 - Preserve the approved purpose and primary call to action.
 - Preserve the approved component order and content grouping unless a structural change is explicitly approved.
 - Reuse shared components instead of creating visually different copies.
@@ -272,7 +332,7 @@ For each screen:
 - Keep empty, loading, validation, success, and failure states understandable and calm.
 - Do not add new product functionality as part of visual implementation.
 
-The initial designed screens covered by Lesson 5 are:
+The initial design covers four screens.
 - Today Dashboard
 - My Medications
 - Record Medication Intake
@@ -282,19 +342,11 @@ The broader product site map may include additional screens. Their implementatio
 
 ## 11. Reusable component implementation
 
-Implement reusable UI components in the application code using the tokens and rules in this document.
-
-Before reusing any exported Stitch HTML component or sticker sheet:
-- Confirm that the corresponding source file is actually present in the project.
-- Read the source file and inspect its component variants.
-- Do not assume that a referenced path such as `components/button.html` exists merely because it is mentioned in an exported design-system document.
-- Do not copy inaccessible or unverified component paths into imports.
-
-The design system is authoritative for visual tokens. The application component implementation remains the source of truth for actual React behavior and accessibility.
+Use the shared [shell](src/App.jsx), [medication card](src/components/Medication/MedicationCard.jsx) and [report controls](src/components/Report/Report.jsx). Verify the corresponding source and interaction requirements before adapting a visual reference. Keep the reference assets independent of runtime code and implement approved behavior in React and CSS.
 
 ## 12. Accessibility checklist
 
-Before considering a screen complete, verify:
+Review each screen against these requirements.
 - Text is at least 16px.
 - Text/background combinations have sufficient contrast.
 - Controls have clear labels and visible focus states.
@@ -304,6 +356,8 @@ Before considering a screen complete, verify:
 - Keyboard navigation is logical.
 - Reduced-motion preferences are respected.
 - Forms explain errors in clear Hebrew and identify the field that needs attention.
+
+See the [manual review checklist](docs/testing.md#manual-review-checklist) and the [recorded browser results](docs/testing.md#stage-6k1-results).
 
 ## 13. Change control
 

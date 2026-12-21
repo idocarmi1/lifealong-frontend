@@ -23,6 +23,27 @@ function PageFocus() {
     } else {
       target.scrollIntoView({ block: 'start' })
     }
+
+    // The scroll container changes between the bottom bar and sidebar layouts.
+    function keepFocusVisible() {
+      const focused = document.activeElement
+      if (focused === target && target !== heading) {
+        target.scrollIntoView({ block: 'start' })
+      } else if (focused?.matches('a, button, input, textarea, select, summary')) {
+        focused.scrollIntoView({ block: 'nearest' })
+      }
+    }
+
+    window.addEventListener('resize', keepFocusVisible)
+    // A restored text preference or loaded font can move a deep link after focus.
+    const observer = new ResizeObserver(() => {
+      if (document.activeElement === target) keepFocusVisible()
+    })
+    if (target !== heading) observer.observe(heading.closest('.page'))
+    return () => {
+      window.removeEventListener('resize', keepFocusVisible)
+      observer.disconnect()
+    }
   }, [key, hash])
   return null
 }

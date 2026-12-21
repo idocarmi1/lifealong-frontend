@@ -4,9 +4,47 @@
 
 Use fictional entries throughout. A successful submission should return to Today with the demo notice and the original progress value. A changed medication count or a saved report would be a regression.
 
+## Stage 6K.1 results
+
+The [design token refactor](https://github.com/idocarmi1/lifealong-frontend/commit/6ddacaca229804077b21d40546861957352b214a) was checked against the [desktop implementation](https://github.com/idocarmi1/lifealong-frontend/commit/5ac8bc36c33d0cc858049545efeca4a1b88b610b). The local review used Chromium 156 on Linux, Hebrew locale, device scale factor 1 and the production build. ESLint and the build passed. The reviewed browser runs produced the following results.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Responsive layouts | 340/340 | Four routes × 17 window sizes × five text settings. Checked RTL, horizontal overflow, clipping, control placement and navigation. |
+| Mobile comparisons | 32/32 | Four screens at 375 × 812 and 390 × 844, at 100% and 200%, at the top and end of the content. |
+| Desktop comparisons | 40/40 | Four screens at five desktop sizes, each at 100% and 200%. |
+| Full-page comparisons | 8/8 | Four desktop pages at 1586 px wide, in both text sizes. |
+| Computed styles and geometry | 1,104,432 matching values | Compared dimensions, spacing, colors, type, gradients, shadows and other properties. |
+| Interaction states | 48/48 | Compared focus, hover, pressed states, text controls, inline errors and SVG gradient stops. |
+| Form scenarios | 24/24 | Intake and pain forms at 375 and 1440 px, two text sizes, normal completion, offline and pending simulations with retry. |
+| Anchor navigation | 24/24 | Checked the History and Add sections at six widths and two text settings. |
+| Pointer and navigation | 16/16 | Exercised navigation targets, pointer actions and screen changes. |
+| Short-window scrolling | 48/48 | Four routes × six short windows × two text sizes. Checked reachability from header to navigation. |
+| Additional keyboard journeys | 12/12 | Closed the text dialog, tabbed to Medications, activated the link and checked heading focus. |
+
+**Visual comparison method.** The 80 controlled pairs covered 85,447,846 decoded RGBA pixels with zero changed pixels. The review used identical demo data and scroll positions, waited for local fonts and animations, and applied no resizing, masking or tolerance. Separate checks covered empty data, reduced motion, browser Back and Forward, and retained form values after a simulated failure.
+
+**Layout matrix.** The text settings were 100%, 125%, 150%, 175% and 200%. Window sizes are in CSS pixels.
+
+| Group | Width × height |
+| --- | --- |
+| Mobile, tablet and transition | 320×640, 375×812, 390×844, 430×932, 768×1024, 1023×768 |
+| Desktop | 1024×768, 1280×800, 1440×900, 1586×992, 1920×1080 |
+| Short windows | 1024×300, 1280×320, 1586×360, 320×256, 375×300, 568×320 |
+
+### Limits and observations
+
+- In a direct-load run, 79 of 80 images matched. The native unit selector on Intake at 1920 × 1080 and 100% showed a one-pixel vertical text shift affecting 255 pixels. The variation also occurred on the baseline. Matched asset caching and navigation after font loading both produced identical pairs. A cold load can still differ from a warm one.
+- An earlier keyboard run timed out waiting for Medications after the text dialog closed. The unchanged scenario passed on rerun. The twelve additional journeys above also passed.
+- Browser coverage was limited to Chromium on Linux. Physical devices, Firefox, Safari and external screen readers were not tested. This review provides no formal accessibility certification.
+
+### What you can run from this repository
+
+After [local setup](../README.md#getting-started), run `npm run lint` and `npm run build`. Use `npm run preview` for the checklist below. The browser automation and comparison scripts used for these historical measurements ran outside the public repository. There is no `npm test` script or CI job for these results.
+
 ## Previously reported Lesson 6 results
 
-The earlier development review reported **200 successful Chromium layout cases** across four screens, ten viewport sizes and five text settings (100%, 125%, 150%, 175%, 200%). The checks included narrow and short screens. This figure describes a historical run. It is neither a coverage percentage nor a count of tests committed to this repository.
+The earlier development review reported **200 successful Chromium layout cases** across four screens, ten viewport sizes and five text settings (100%, 125%, 150%, 175%, 200%). The checks included narrow and short screens. This count describes the historical run.
 
 Earlier checks also covered ESLint, the production build, navigation, validation, browser history, keyboard focus, simulated failures and retry. Review exposed three issues that were corrected before publication.
 
@@ -29,7 +67,7 @@ The documentation review used the [public baseline](https://github.com/idocarmi1
 | Keyboard and navigation | The root redirected to Today. The text dialog opened from the keyboard, reached 200%, closed with Escape and restored focus. Size persisted on later loads. History focused the section inside My Medications. The empty-state link opened the add explanation. |
 | Selection | Back and Forward restored the selected medication and cleared the quantity after switching examples. |
 | Both forms | At both widths and default text size, missing fields produced linked alerts. Negative quantity, blank location, invalid dates and invalid times were rejected. Numeric formatting, normal completion, offline and pending scenarios, retained date and time, and retry passed. |
-| Screenshots | Eight [captures](../README.md#application-preview) were visually reviewed at 390 and 1440 px widths. The mobile images show the initial viewport. Desktop heights fit the page content. Chromium used local Heebo for Hebrew headings and the English brand. |
+| Screenshots | Eight historical captures were visually reviewed at 390 and 1440 px widths. The mobile images show the initial viewport. Desktop heights fit the page content. Chromium used local Heebo for Hebrew headings and the English brand. |
 | Browser diagnostics | No console errors, warnings, failed HTTP responses or external requests were observed in the exercised flows. |
 
 This focused run did not repeat the entire historical matrix. It does not establish cross-browser support, assistive technology compatibility, automated coverage or accessibility certification.
@@ -38,14 +76,14 @@ This focused run did not repeat the entire historical matrix. It does not establ
 
 ### Prepare the environment
 
-- [ ] Follow [local setup](../README.md#run-locally). Run `npm run lint` and `npm run build`, then `npm run preview`. Open the printed URL in a clean browser profile.
+- [ ] Follow [local setup](../README.md#getting-started). Run `npm run lint` and `npm run build`, then `npm run preview`. Open the printed URL in a clean browser profile.
 - [ ] Open Console and Network. Check for exceptions, warnings, failed assets and off-site requests. Confirm Hebrew and Latin font files load from the application origin.
 - [ ] Use 375 px and desktop widths. Repeat the main routes at 100% and 200% using the application's text-size dialog.
 
 ### Routes and focus
 
 - [ ] Visit `/`. Expect `/dashboard`, one recorded intake out of two and two medication cards. Try `/dashboard?demo=empty` and follow the add link to `/medications#add`.
-- [ ] Follow History in the bottom navigation. Expect `/medications#history`, a focused history heading and three example entries. Open an edit disclosure and check that it explains the demo limitation.
+- [ ] Follow History in the bottom bar or desktop sidebar. Expect `/medications#history`, a focused history heading and three example entries. Open an edit disclosure and check that it explains the demo limitation.
 - [ ] Visit `/intake?med=a`. Activate Record in the footer, select the second medication and enter `3`. Press browser Back and then Forward. Expect A then B, an empty quantity in both cases and a matching query string.
 - [ ] Try `/intake?med=unknown` and `/intake?med=a&med=b`. Neither should preselect an option.
 - [ ] Open `/pain` from the Today shortcut. Use the keyboard to select an intensity. Cancel should return to Today.
@@ -58,8 +96,14 @@ This focused run did not repeat the entire historical matrix. It does not establ
 - [ ] Submit valid examples in normal mode. Repeat with offline and pending under **בדיקת מצבי שמירה**. Check preserved inputs, focus on retry and the unchanged dashboard after retry.
 - [ ] Confirm that no report request was sent. Check local storage for the text-size preference only.
 
+### Responsive layout and motion
+
+- [ ] Compare 1023 px with 1024 px. Confirm the same four links move from the bottom bar to the right sidebar. Keep the time field focused while resizing and check its value.
+- [ ] On Today, compare the mobile progress bar with the desktop ring. Both should convey one recorded intake out of two. Check the lake, waves and capsule on desktop.
+- [ ] Enable reduced motion and reload. Check that entry and ring animation durations and control transitions are zero. Hover and keyboard focus should still give visible feedback.
+
 ### Readability and keyboard access
 
 - [ ] Open **נגישות** with Enter, cycle through controls with Tab and Shift+Tab, increase the size, press Escape and reload. Check focus restoration before reloading and persistence afterwards.
-- [ ] Confirm that text and controls remain reachable without horizontal scrolling. Try a short viewport such as 320 × 256 and scroll from the header to all four footer links.
+- [ ] Confirm that text and controls remain reachable without horizontal scrolling. Try a short viewport such as 320 × 256 and scroll from the header to all four navigation links.
 - [ ] Restore 100% and check reading order, visible focus, Hebrew labels and left-to-right numbers. Record the route, dimensions, text setting and reproduction steps for any issue.

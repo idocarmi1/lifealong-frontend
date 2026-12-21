@@ -7,16 +7,16 @@ export default function MedicationCard({ medicine, children }) {
       <div><h3>{name}</h3><p className="muted">מטרת התרופה: {purpose}</p></div>
     </div>
     {children ?? <>
-      <div><span className={recorded ? 'tag success' : 'tag neutral'}>
-        <Icon name={recorded ? 'check' : 'clock'}/>{recorded ? 'תועדה ב־08:00' : 'טרם תועדה היום'}
+      <div className="medicine-status"><span className={recorded ? 'tag success' : 'tag neutral'}>
+        <Icon name={recorded ? 'check' : 'clock'}/>{recorded ? 'תועדה ב־' + time : 'טרם תועדה היום'}
       </span></div>
       <dl>
         <div><dt>כמות שתועדה היום</dt><dd>{recorded ? 'יחידה אחת' : '0 יחידות'}</dd></div>
         <div><dt>נטילה אחרונה</dt><dd>{recorded ? 'היום' : 'אתמול'} ב־<bdi>{time}</bdi></dd></div>
         <div><dt>זמן שחלף</dt><dd>{elapsed}</dd></div>
       </dl>
-      <p className="muted">מקור המידע: {source}</p>
-      <ActionButton to={'/intake?med=' + id}><Icon name="report"/>תיעוד נטילה</ActionButton>
+      <p className="muted medicine-source"><span>מטרת התרופה: {purpose} · </span>מקור המידע: {source}</p>
+      <ActionButton to={'/intake?med=' + id}><Icon name="report"/><Icon name="pencil"/>תיעוד נטילה</ActionButton>
     </>}
   </article>
 }

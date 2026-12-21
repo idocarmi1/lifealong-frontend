@@ -1,3 +1,5 @@
+@import './desktop.css' (min-width: 1024px);
+
 @font-face {
   font-family: 'Heebo';
   font-style: normal;
@@ -74,6 +76,8 @@
   --color-on-surface-variant: #4D6171;
   --color-outline: #73777E;
   --color-outline-variant: #C3C7CE;
+  --color-transparent: transparent;
+  --clear-background: 0 0 var(--color-transparent);
 
   /* Status colors */
   --color-success: #237A57;
@@ -117,6 +121,15 @@
   --radius-button: 12px;
   --radius-nav-pill: 9999px;
   --shadow-card: 0 2px 8px rgba(21, 59, 91, 0.06);
+  --action-border: var(--stroke) solid var(--color-primary);
+
+  /* Interactive states and form feedback */
+  --interactive-decoration: underline;
+  --input-border: var(--stroke) solid var(--color-outline);
+  --choice-selected-shadow: inset 0 0 0 var(--stroke) var(--color-primary);
+  --placeholder-opacity: 1;
+  --scale-input-opacity: 0;
+  --error-marker: var(--stroke-active) solid var(--color-error);
 
   /* Touch targets and layout */
   --touch-target: 48px;
@@ -128,10 +141,28 @@
   --card-padding: var(--space-4);
   --focus-ring: medium solid var(--color-primary);
 
-  /* SVG strokes use viewBox units. */
+  /* Accessibility controls */
+  --text-control-transition: box-shadow var(--duration-interaction) var(--timing-function);
+  --text-control-hover-shadow: inset 0 0 0 var(--stroke-strong) currentColor;
+  --text-control-pressed-shadow: inset 0 0 0 var(--stroke-active) currentColor;
+  --text-control-numerals: tabular-nums;
+  --panel-edge-space: calc(2 * var(--space-3));
+
+  /* SVG presentation. Stroke widths use viewBox units. */
   --icon-size: var(--space-6);
   --icon-stroke-width: 2;
   --footer-icon-stroke-width: 1.8;
+  --icon-line-style: round;
+  --brand-mark-stroke: 4;
+  --brand-mark-start: #07e5ce;
+  --desktop-accent: #00ad9a;
+  --brand-mark-highlight: #13f2d5;
+  --brand-mark-end: #008879;
+  --progress-stroke: 11;
+  --progress-start: #00bcab;
+  --progress-midpoint: #00977f;
+  --progress-end: #00c9ac;
+  --progress-track-opacity: .2;
 
   /* Motion */
   --duration-interaction: 120ms;
@@ -191,12 +222,24 @@ textarea {
   --panel-width: 24rem;
   --nav-width: 28rem;
   --veil: color-mix(in srgb, var(--color-primary) 36%, transparent);
+
+  /* The desktop shell scales with the viewport and the text preference. */
+  --sidebar-width: clamp(14rem, 20.875vi, 22rem);
+  --desktop-inset: max(min(2.65vi, var(--space-10)), (100% - 80rem) / 2);
+  --desktop-text: clamp(var(--font-size-body), calc(1.55vi * var(--text-scale)), var(--font-size-heading));
+  --desktop-icon: calc(1.5 * var(--desktop-text));
+  --desktop-control: calc(5.75 * var(--desktop-text));
+  --toolbar-height: calc(var(--space-10) + var(--desktop-control) / 3);
+  --desktop-gap: calc(var(--space-4) + var(--space-1));
 }
 
 :root {
+  /* Text size follows the browser default and the patient preference. */
   --minimum-text: 16px;
   --text-scale: 1;
-  font-size: max(calc(100% * var(--text-scale)), calc(var(--minimum-text) * var(--text-scale)));
+  --scaled-root-size:
+    max(calc(100% * var(--text-scale)), calc(var(--minimum-text) * var(--text-scale)));
+  font-size: var(--scaled-root-size);
 }
 
 /* Responsive overrides follow component defaults. Query thresholds must
@@ -217,7 +260,7 @@ textarea {
 }
 
 /* Allow the entire page to scroll when the bars leave little reading room. */
-@media (max-height: 25rem), (max-height: 32rem) and (max-width: 40rem) {
+@media (max-height: 25rem) and (width < 1024px), (max-height: 32rem) and (max-width: 40rem) {
   .app-shell {
     block-size: auto;
     min-block-size: 100vh;
@@ -232,4 +275,141 @@ textarea {
   .app-shell > .navbar {
     position: static;
   }
+}
+
+/* Shared desktop surfaces and text. Keep the mobile palette unchanged. */
+@media (min-width: 1024px) {
+  .app-shell {
+    --desktop-ink: #041b35;
+    --desktop-copy: #20394c;
+    --desktop-line: 1px solid rgb(95 145 168 / 22%);
+    --desktop-raised: 0 6px 14px rgb(15 79 106 / 13%), 0 2px 4px rgb(15 79 106 / 8%);
+    --desktop-paper: linear-gradient(165deg, #fff 45%, #f9fcfd 100%);
+    --desktop-mint: linear-gradient(170deg, #ccfbf6, #a5ece0);
+    --desktop-tile: linear-gradient(150deg, #dffbf1, #b8f0df);
+    --desktop-button: linear-gradient(155deg, #03344f, #012a42);
+    --desktop-transition: var(--duration-interaction) var(--timing-function);
+
+    /* Desktop layout and spacing */
+    --desktop-toolbar-top: calc(var(--desktop-gap) * 1.5);
+    --desktop-action-min-height: calc(3 * var(--desktop-text));
+    --desktop-summary-outset: calc(-1 * var(--space-2));
+    --desktop-shortcut-min-width: 14rem;
+    --desktop-shortcut-gap: clamp(var(--space-2), 1vi, var(--space-4));
+    --desktop-shortcut-icon-padding: calc(var(--space-3) / 2) calc(var(--desktop-gap) / 2);
+    --desktop-notice-padding: calc(var(--desktop-gap) / 2 - var(--stroke)) var(--desktop-gap);
+
+    /* Desktop typography */
+    --desktop-control-text: calc(var(--desktop-text) * 0.9);
+    --desktop-badge-leading: 1.3;
+    --desktop-prominent-text: calc(1.3 * var(--desktop-text));
+    --desktop-body-leading: 1.4;
+    --desktop-greeting-size: calc(2.22 * var(--desktop-text));
+    --desktop-greeting-leading: 1.1;
+    --desktop-greeting-stroke: 0.015em;
+    --desktop-label-size: calc(1.05 * var(--desktop-text));
+    --desktop-section-size: calc(1.5 * var(--desktop-text));
+    --desktop-section-leading: 1.18;
+    --desktop-section-stroke: 0.012em;
+    --desktop-detail-size: calc(1.1 * var(--desktop-text));
+    --desktop-compact-leading: 1.25;
+
+    /* Desktop gradients and surfaces */
+    --desktop-background:
+      radial-gradient(ellipse at 45% 36%, #fff9, transparent 56%),
+      linear-gradient(125deg, #e5f1f5, #f6fafd 44%, #e4f1f6);
+    --desktop-info-background: linear-gradient(105deg, #d0eaff, #e4f1ff 55%, #d3eaff);
+    --desktop-sidebar-background: linear-gradient(#002036, #013147);
+    --desktop-nav-active-background:
+      linear-gradient(to left, var(--desktop-accent) var(--space-1), transparent var(--space-1)),
+      var(--desktop-mint);
+    --desktop-summary-background:
+      radial-gradient(ellipse at 83% 47%, #ffffffab, transparent 52%),
+      linear-gradient(162deg, #b2deeb, #daf0f4 68%, #c8e8f3);
+    --desktop-ring-background: linear-gradient(155deg, #eef5f6, white);
+    --desktop-status-recorded: linear-gradient(170deg, #e2ffe3, #baebca);
+    --desktop-status-unrecorded: linear-gradient(170deg, #e8f1f6, #c9d9e1);
+
+    /* Shadows and elevation */
+    --desktop-button-shadow: inset 0 1px 0 #ffffff25, 0 2px 5px #03344f19;
+    --desktop-nav-active-shadow: inset 0 2px 2px #ffffffbd, 0 4px 10px #00172742;
+    --desktop-badge-shadow: var(--desktop-raised), inset 0 2px 2px #ffffffa8;
+    --desktop-summary-shadow: 0 0 18px #fffc;
+    --desktop-ring-shadow: 0 6px 13px #004f6538, 0 2px 4px #004f651a, inset 0 4px 9px #0b526419;
+    --desktop-tile-shadow: inset 0 1px 1px #fff8, 0 4px 9px #12595416;
+    --desktop-capsule-filter: drop-shadow(0 4px 3px #00493640);
+    --desktop-status-shadow: inset 0 2px 3px #ffffff5e, 0 2px 4px #13354c10;
+    --desktop-interactive-shadow:
+      0 6px 15px #063e5c40, 0 0 0 var(--stroke-strong) var(--desktop-accent);
+
+    /* Desktop navigation */
+    --desktop-waves-height: calc(1.46 * var(--sidebar-width));
+    --desktop-waves-mask: linear-gradient(transparent, black 14%);
+    --desktop-brand-inset: min(1.4vi, var(--space-6)) min(2vi, var(--space-8));
+    --desktop-sidebar-divider: var(--stroke) solid var(--desktop-accent);
+    --desktop-brand-size: calc((var(--sidebar-width) - var(--space-10)) / 7);
+    --desktop-mark-width: 2.15em;
+    --desktop-mark-offset: 0.12em;
+    --desktop-subtitle-leading: 1.45;
+    --desktop-sidebar-subtitle: #b2eee9;
+    --desktop-nav-gap: min(1.6vi, var(--space-6));
+    --desktop-nav-padding: min(1.65vi, var(--space-6)) var(--space-2);
+    --desktop-nav-icon-size: 1.3em;
+    --desktop-nav-hover: #ffffff21;
+
+    /* Dashboard and circular progress */
+    --desktop-summary-min-height: calc(7 * var(--desktop-text));
+    --desktop-lake-width: clamp(0%, 100% - 23em, min(55%, 642px));
+    --desktop-lake-mask: linear-gradient(90deg, black 78%, transparent);
+    --desktop-ring-size: calc(5 * var(--desktop-text));
+    --desktop-ring-track: #087f91;
+    --desktop-ring-radius: 50%;
+    --desktop-summary-title-size: calc(1.9 * var(--desktop-text));
+    --desktop-summary-title-leading: 1.15;
+    --desktop-summary-text-size: calc(1.14 * var(--desktop-text));
+    --desktop-summary-text-leading: 1.5;
+    --desktop-summary-border: var(--stroke) solid var(--color-on-primary);
+
+    /* Medication cards and status badges */
+    --desktop-medicine-padding: clamp(var(--card-padding), 1.3vi, var(--desktop-gap));
+    --desktop-medicine-gap: min(0.8vi, var(--space-3));
+    --desktop-medicine-tile-width: calc(2.6 * var(--desktop-text));
+    --desktop-medicine-tile-height: calc(2.5 * var(--desktop-text));
+    --desktop-capsule-width: 80%;
+    --desktop-capsule-height: 85%;
+    --desktop-status-padding: var(--space-1) clamp(var(--space-1), 2vi - 1rem, var(--space-4));
+    --desktop-status-size: calc(0.95 * var(--desktop-text));
+    --desktop-status-leading: 1.35;
+    --desktop-medicine-source-size: calc(var(--font-size-supporting-body) * 1.06);
+    --desktop-medicine-action-size: calc(1.15 * var(--desktop-text));
+
+    /* Motion and transitions */
+    --desktop-entry-opacity: 0.72;
+    --desktop-interactive-transition:
+      box-shadow var(--desktop-transition), background-color var(--desktop-transition),
+      filter var(--desktop-transition);
+    --desktop-pressed-filter: brightness(0.94);
+  }
+
+  .footer {
+    --focus-ring: medium solid var(--color-on-primary);
+  }
+}
+
+/* When text is enlarged, give the title its own line below both controls. */
+@container workspace (inline-size < 38rem) {
+  .page-heading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--toolbar-height), auto);
+    margin-inline-end: 0;
+  }
+
+  .page-heading .tag {
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-inline-size: calc(100% - var(--desktop-control) - var(--space-3));
+  }
+
+  .page-heading .plain { grid-area: auto; }
+  .page .daily-summary { gap: 0 var(--space-4); }
 }
