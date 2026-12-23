@@ -54,6 +54,17 @@ function formatInput(e) {
   field.value = normalize(field.value) || field.value
 }
 
+// Some browsers reveal only the caret when tabbing into a multiline field.
+// Let native scrolling finish first. Validation handles its own error message.
+function revealField({ target }) {
+  if (!target.matches('input:not([type="radio"]), select, textarea')) return
+  requestAnimationFrame(() => {
+    if (target.matches(':focus-visible:not([aria-invalid])')) {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+  })
+}
+
 export function DateTimeField({ event }) {
   return <div className="cards">
     <FormField label={'תאריך ' + event + ' (יום/חודש/שנה)'}
@@ -132,7 +143,8 @@ export default function Report({ children, submitLabel, hint }) {
   function clearError(e) {
     if (error && (!error.field || e.target.name === error.field)) setError(null)
   }
-  return <form ref={form} autoComplete="off" noValidate className="stack report" onSubmit={submit} onInput={clearError}>
+  return <form ref={form} autoComplete="off" noValidate className="stack report"
+    onSubmit={submit} onInput={clearError} onFocus={revealField}>
     <InfoBanner>הדגמה בלבד. השתמשי בפרטים פיקטיביים. הדיווח לא יישמר.</InfoBanner>
     <FieldError.Provider value={error}>
       <div className="card stack">{children}</div>

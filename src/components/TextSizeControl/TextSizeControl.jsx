@@ -95,10 +95,10 @@ export default function TextSizeControl() {
           </button>
         </div>
         <div className="text-size-controls" dir="ltr">
-          <button type="button" aria-label="הקטנת הטקסט" aria-disabled={size === 100}
+          <button type="button" aria-label="A− הקטנת הטקסט" aria-disabled={size === 100}
             onClick={() => choose(size - 25)}>A−</button>
           <output aria-live="polite" aria-atomic="true" aria-label="גודל הטקסט הנוכחי">{size}%</output>
-          <button type="button" aria-label="הגדלת הטקסט" aria-disabled={size === 200}
+          <button type="button" aria-label="A+ הגדלת הטקסט" aria-disabled={size === 200}
             onClick={() => choose(size + 25)}>A+</button>
         </div>
         <button className="text-size-reset" type="button" onClick={() => choose(100)}>איפוס לגודל המקורי</button>

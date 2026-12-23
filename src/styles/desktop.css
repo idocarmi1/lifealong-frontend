@@ -108,7 +108,7 @@
   margin-inline: var(--desktop-brand-inset);
   padding-block-end: var(--space-4);
   border-block-end: var(--desktop-sidebar-divider);
-  margin-block-end: calc(var(--space-8) + var(--stroke-strong));
+  margin-block-end: var(--space-6);
 }
 
 .footer .navbar__brand {
@@ -133,14 +133,14 @@
 .footer .navbar__label {
   display: block;
   margin: 0;
-  font-size: var(--desktop-text);
+  font-size: var(--font-size-caption-label);
   line-height: var(--desktop-subtitle-leading);
   color: var(--desktop-sidebar-subtitle);
 }
 
 .footer nav {
   flex: none;
-  padding-inline: var(--space-3) var(--desktop-gap);
+  padding-inline: var(--space-4);
   padding-block-end: var(--space-3);
 }
 
@@ -182,14 +182,78 @@
   gap: var(--desktop-gap);
 }
 
+/* Align the greeting with the toolbar without moving the report forms. */
+.page-heading:not(:has(.plain)) {
+  padding-block-start: var(--space-2);
+}
+
+.page-heading:not(:has(.plain)) .tag { margin-block-start: var(--space-2); }
+
 /* Center the form independently of the full-width toolbar. */
 .page .report {
   justify-self: center;
-  inline-size: min(100%, var(--form-width) + var(--space-4));
+  inline-size: min(100%, var(--form-width));
 }
 
 .report .cards {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--quick-min)), 1fr));
+}
+
+/* Keep explanations next to their controls and allow errors to grow in flow. */
+.report :is(.stack, legend) { min-inline-size: 0; }
+.report .stack:not(.card) { row-gap: var(--space-2); }
+.report > details.card { padding-block: var(--space-2); }
+.report > details > summary { inline-size: 100%; }
+
+@container workspace (inline-size >= 38rem) {
+  /* Only the collapsed demo selector shares the action row. The expanded
+     selector and any retry message get a full row in keyboard order. */
+  .page .report {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .report > :is(.info, .stack, details[open]),
+  .report:has(.error) > details {
+    grid-column: 1 / -1;
+  }
+
+  .report > details:not([open]) { padding-block: 0; }
+  .report > details[open] ~ [type="submit"],
+  .report > .error ~ [type="submit"] { grid-column: span 2; }
+
+  .report fieldset:has(> .choice) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  .report fieldset > p { grid-column: 1 / -1; }
+}
+
+/* Keep location, date and time in reading order. Stack location above the
+   date pair as soon as the available width or text setting requires it. */
+@container workspace (inline-size >= 46rem) {
+  .report .card:has(.scale) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+  }
+
+  .report .card:has(.scale) > :is(fieldset, .stack:has(textarea)) {
+    grid-column: 1 / -1;
+  }
+
+  .report .card:has(.scale) .cards {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 55rem) {
+  .app-shell .page:has(.report) {
+    row-gap: var(--space-4);
+    padding-block-end: var(--space-4);
+  }
+
+  .report > .card.stack:not(.error) { padding-block: var(--space-3); }
+  .page .report { row-gap: var(--space-3); }
+  .report > .info { padding-block: var(--space-2); }
 }
 
 /* Leave room for the shared text-size control in the first row. */
@@ -205,7 +269,7 @@
 .page-heading .tag {
   grid-area: 1 / 2 / 3;
   align-self: start;
-  margin-block-start: calc(var(--desktop-gap) + var(--stroke-strong));
+  margin-block-start: var(--space-4);
   padding: var(--space-2) var(--space-4);
   color: var(--desktop-ink);
   font-weight: var(--font-weight-heading);
@@ -229,7 +293,7 @@
 }
 
 .page-heading .plain { grid-area: 1 / 1; }
-.page .page-heading:has(.plain) h1 { font-size: var(--desktop-section-size); }
+.page .page-heading:has(.plain) h1 { font-size: var(--desktop-page-title-size); }
 
 .page .demo-time, .link-suffix,
 .daily-summary :is(.row b, progress, .summary-mobile) { display: none; }
@@ -293,14 +357,17 @@
 }
 
 .page :is(.dashboard-medicines, .quick-report) { gap: var(--space-4); }
-.page :is(.dashboard-medicines, .quick-report) h2,
-.dashboard-medicines h3 {
+.page :where(section:not(.daily-summary)) h2 {
   font-size: var(--desktop-section-size);
   line-height: var(--desktop-section-leading);
   -webkit-text-stroke: var(--desktop-section-stroke);
 }
 
-.dashboard-medicines { margin-block-start: var(--stroke-strong); }
+.page article.card h3 {
+  font-size: var(--desktop-prominent-text);
+  line-height: var(--desktop-compact-leading);
+}
+
 .dashboard-medicines .plain { font-size: var(--desktop-detail-size); }
 .page :is(.dashboard-medicines, .quick-report, .quick-report + .info) .icon {
   inline-size: var(--desktop-icon);
@@ -459,3 +526,47 @@
 }
 
 .app-shell :is(a, button):active { filter: var(--desktop-pressed-filter); }
+
+/* Preserve reading and tab order on laptops. Leave all heights content-driven. */
+@media (max-height: 55rem) {
+  .page .daily-summary {
+    padding-block: var(--space-3);
+  }
+
+  .page :is(.dashboard-medicines, .quick-report) {
+    row-gap: var(--space-2);
+  }
+
+  .dashboard-medicines .card {
+    padding-block: var(--space-3);
+  }
+
+  .dashboard-medicines dl {
+    row-gap: var(--space-2);
+    padding-block-end: var(--space-2);
+  }
+
+  .quick-report + .info {
+    margin-block-start: 0;
+    padding-block: var(--space-2);
+    font-size: var(--font-size-supporting-body);
+  }
+
+  .page .quick {
+    padding-block: var(--space-2);
+  }
+}
+
+/* Short windows: reclaim space above the links before the sidebar scrolls. */
+@media (max-height: 44rem) {
+  .footer { padding-block-start: var(--space-2); }
+
+  .footer .navbar__identity {
+    padding-block-end: var(--space-2);
+    margin-block-end: var(--space-3);
+  }
+
+  .footer__items a {
+    min-block-size: max(var(--touch-target), 2em);
+  }
+}
