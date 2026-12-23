@@ -4,6 +4,22 @@
 
 Use fictional entries throughout. A successful submission should return to Today with the demo notice and the original progress value. A changed medication count or a saved report would be a regression.
 
+## Desktop layout and text controls
+
+ESLint and the production build passed. The final Linux runs used Chrome Headless Shell 159, Firefox 153 and WebKit 26.5. The desktop previews use a 1440 × 900 viewport.
+
+| Check | Result | Coverage |
+| --- | --- | --- |
+| Layout | 672/672 | Four routes, 28 window sizes from 320 to 1920 px wide, 100% and 200% app text, three engines. Checked RTL, overflow, clipping and control height. |
+| Forms | 36/36 | Intake and pain, including completion, simulated offline and pending states with retry. |
+| Navigation | 6/6 | Navigation at both text sizes in all three engines. |
+| Keyboard | 36/36 | Keyboard journeys on all four routes, including narrow windows and enlarged text. |
+| axe-core | 20 scans with no reported violations | Chrome at 1440 and 320 px, including the open text dialog and form validation errors. |
+
+The accessible names `A− הקטנת הטקסט` and `A+ הגדלת הטקסט` start with the visible labels. The browser accessibility tree exposed both names on all four routes. The 44 Chrome screenshots matched the pre-label-change captures.
+
+Manual checks remain for screen reader pronunciation, voice activation and contrast that axe-core could not resolve. The Linux runs do not establish WCAG conformance or cover native Windows scaling, Microsoft Edge or Safari.
+
 ## Stage 6K.1 results
 
 The [design token refactor](https://github.com/idocarmi1/lifealong-frontend/commit/6ddacaca229804077b21d40546861957352b214a) was checked against the [desktop implementation](https://github.com/idocarmi1/lifealong-frontend/commit/5ac8bc36c33d0cc858049545efeca4a1b88b610b). The local review used Chromium 156 on Linux, Hebrew locale, device scale factor 1 and the production build. ESLint and the build passed. The reviewed browser runs produced the following results.
