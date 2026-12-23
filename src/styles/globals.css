@@ -224,13 +224,14 @@ textarea {
   --veil: color-mix(in srgb, var(--color-primary) 36%, transparent);
 
   /* The desktop shell scales with the viewport and the text preference. */
-  --sidebar-width: clamp(14rem, 20.875vi, 22rem);
-  --desktop-inset: max(min(2.65vi, var(--space-10)), (100% - 80rem) / 2);
-  --desktop-text: clamp(var(--font-size-body), calc(1.55vi * var(--text-scale)), var(--font-size-heading));
+  /* At 100% reserve 240–260px. Allow another 64px at 200% for Hebrew labels. */
+  --sidebar-width: calc(clamp(240px, 18.75vi, 260px) + 4 * (1rem - var(--minimum-text)));
+  --desktop-inset: max(clamp(var(--space-6), 2.5vi, var(--space-8)), (100% - 80rem) / 2);
+  --desktop-text: var(--font-size-body);
   --desktop-icon: calc(1.5 * var(--desktop-text));
-  --desktop-control: calc(5.75 * var(--desktop-text));
+  --desktop-control: 7rem;
   --toolbar-height: calc(var(--space-10) + var(--desktop-control) / 3);
-  --desktop-gap: calc(var(--space-4) + var(--space-1));
+  --desktop-gap: var(--space-6);
 }
 
 :root {
@@ -259,8 +260,11 @@ textarea {
   }
 }
 
-/* Allow the entire page to scroll when the bars leave little reading room. */
-@media (max-height: 25rem) and (width < 1024px), (max-height: 32rem) and (max-width: 40rem) {
+/* Small portrait windows can have both a wrapped header and two rows of
+   navigation at 200% text. Let both bars scroll with the document. */
+@media (max-height: 25rem) and (width < 1024px),
+       (max-height: 32rem) and (max-width: 40rem),
+       (max-height: 40rem) and (max-width: 27rem) {
   .app-shell {
     block-size: auto;
     min-block-size: 100vh;
@@ -291,7 +295,8 @@ textarea {
     --desktop-transition: var(--duration-interaction) var(--timing-function);
 
     /* Desktop layout and spacing */
-    --desktop-toolbar-top: calc(var(--desktop-gap) * 1.5);
+    --desktop-toolbar-top: var(--space-6);
+    --form-width: 50rem;
     --desktop-action-min-height: calc(3 * var(--desktop-text));
     --desktop-summary-outset: calc(-1 * var(--space-2));
     --desktop-shortcut-min-width: 14rem;
@@ -300,18 +305,19 @@ textarea {
     --desktop-notice-padding: calc(var(--desktop-gap) / 2 - var(--stroke)) var(--desktop-gap);
 
     /* Desktop typography */
-    --desktop-control-text: calc(var(--desktop-text) * 0.9);
+    --desktop-control-text: var(--font-size-caption-label);
     --desktop-badge-leading: 1.3;
-    --desktop-prominent-text: calc(1.3 * var(--desktop-text));
+    --desktop-prominent-text: 1.25rem;
     --desktop-body-leading: 1.4;
-    --desktop-greeting-size: calc(2.22 * var(--desktop-text));
+    --desktop-greeting-size: clamp(var(--desktop-page-title-size), calc(2.5vi * var(--text-scale)), 2.25rem);
     --desktop-greeting-leading: 1.1;
     --desktop-greeting-stroke: 0.015em;
-    --desktop-label-size: calc(1.05 * var(--desktop-text));
-    --desktop-section-size: calc(1.5 * var(--desktop-text));
+    --desktop-label-size: var(--desktop-text);
+    --desktop-page-title-size: 2rem;
+    --desktop-section-size: 1.5rem;
     --desktop-section-leading: 1.18;
     --desktop-section-stroke: 0.012em;
-    --desktop-detail-size: calc(1.1 * var(--desktop-text));
+    --desktop-detail-size: var(--desktop-text);
     --desktop-compact-leading: 1.25;
 
     /* Desktop gradients and surfaces */
@@ -352,36 +358,36 @@ textarea {
     --desktop-mark-offset: 0.12em;
     --desktop-subtitle-leading: 1.45;
     --desktop-sidebar-subtitle: #b2eee9;
-    --desktop-nav-gap: min(1.6vi, var(--space-6));
-    --desktop-nav-padding: min(1.65vi, var(--space-6)) var(--space-2);
+    --desktop-nav-gap: var(--space-4);
+    --desktop-nav-padding: var(--space-4) var(--space-2);
     --desktop-nav-icon-size: 1.3em;
     --desktop-nav-hover: #ffffff21;
 
     /* Dashboard and circular progress */
-    --desktop-summary-min-height: calc(7 * var(--desktop-text));
+    --desktop-summary-min-height: clamp(8rem, 16dvh, 11rem);
     --desktop-lake-width: clamp(0%, 100% - 23em, min(55%, 642px));
     --desktop-lake-mask: linear-gradient(90deg, black 78%, transparent);
     --desktop-ring-size: calc(5 * var(--desktop-text));
     --desktop-ring-track: #087f91;
     --desktop-ring-radius: 50%;
-    --desktop-summary-title-size: calc(1.9 * var(--desktop-text));
+    --desktop-summary-title-size: var(--desktop-section-size);
     --desktop-summary-title-leading: 1.15;
-    --desktop-summary-text-size: calc(1.14 * var(--desktop-text));
+    --desktop-summary-text-size: var(--desktop-text);
     --desktop-summary-text-leading: 1.5;
     --desktop-summary-border: var(--stroke) solid var(--color-on-primary);
 
     /* Medication cards and status badges */
-    --desktop-medicine-padding: clamp(var(--card-padding), 1.3vi, var(--desktop-gap));
+    --desktop-medicine-padding: clamp(var(--card-padding), 1.5vi, var(--desktop-gap));
     --desktop-medicine-gap: min(0.8vi, var(--space-3));
     --desktop-medicine-tile-width: calc(2.6 * var(--desktop-text));
     --desktop-medicine-tile-height: calc(2.5 * var(--desktop-text));
     --desktop-capsule-width: 80%;
     --desktop-capsule-height: 85%;
     --desktop-status-padding: var(--space-1) clamp(var(--space-1), 2vi - 1rem, var(--space-4));
-    --desktop-status-size: calc(0.95 * var(--desktop-text));
+    --desktop-status-size: var(--font-size-caption-label);
     --desktop-status-leading: 1.35;
-    --desktop-medicine-source-size: calc(var(--font-size-supporting-body) * 1.06);
-    --desktop-medicine-action-size: calc(1.15 * var(--desktop-text));
+    --desktop-medicine-source-size: var(--font-size-supporting-body);
+    --desktop-medicine-action-size: var(--desktop-text);
 
     /* Motion and transitions */
     --desktop-entry-opacity: 0.72;
@@ -412,4 +418,16 @@ textarea {
 
   .page-heading .plain { grid-area: auto; }
   .page .daily-summary { gap: 0 var(--space-4); }
+}
+
+/* Preserve laptop access to quick reporting even with the shared type scale. */
+@media (min-width: 1024px) and (max-height: 55rem) {
+  .page:has(.daily-summary) {
+    --desktop-gap: var(--space-4);
+    --desktop-section-size: 1.375rem;
+    --desktop-summary-min-height: 6.5rem;
+    --desktop-ring-size: 5rem;
+    --desktop-medicine-tile-height: 2.5rem;
+    --desktop-medicine-tile-width: 2.625rem;
+  }
 }

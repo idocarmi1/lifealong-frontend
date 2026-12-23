@@ -31,13 +31,13 @@ LifeAlong has two approved layouts within one design system. The original mobile
 | Card radius | 12px | 24px |
 | Button radius | 12px | 16px for page actions |
 | Typography | Base Heebo scale with a 24px heading at 100% | Responsive Heebo scale for the dashboard greeting and secondary page headings |
-| Spacing | Base spacing scale with 16px page margins | 20px desktop gap and responsive card padding |
+| Spacing | Base spacing scale with 16px page margins | 16px or 24px group gaps and responsive card padding |
 
 Both layouts preserve Hebrew RTL reading order, a 16px minimum text size, keyboard navigation and visible focus, text scaling from 100% to 200%, and reduced-motion support.
 
 ### Token architecture
 
-[globals.css](src/styles/globals.css) defines **198 unique CSS custom properties**. There are 114 names defined on `:root` and 84 additional names scoped to the desktop shell. Two reduced-motion overrides and one sidebar focus override reuse existing names. The source file holds the complete definitions.
+[globals.css](src/styles/globals.css) defines **199 unique CSS custom properties**. There are 114 names defined on `:root` and 85 additional names scoped to the desktop shell. Reduced-motion, form width, sidebar focus and short-window rules reuse existing names. The source file holds the complete definitions.
 
 | Token family | Examples | Use |
 | --- | --- | --- |
@@ -136,9 +136,9 @@ Additional hierarchy may use Heebo at 20px or 22px, provided it does not reduce 
 
 ### Responsive desktop typography
 
-The base roles assume a 16px root size. On desktop, `--desktop-text` scales with viewport width and the user's text setting, bounded by the body and heading sizes. The dashboard greeting uses `--desktop-greeting-size` (2.22 times that scale) and secondary page headings use `--desktop-section-size` (1.5 times that scale).
+At a 16px browser default and 100% text, the dashboard greeting ranges from 32px to 36px with the window width. Other page titles use 32px. Desktop section headings use 24px, with 22px for medication and shortcut sections on short dashboards. The daily summary title remains 24px. Medication names use 20px on both Today and My Medications. Body and supporting text remain 18px and 16px respectively.
 
-At **1586 × 992** and **100% text**, CSS computes **53.28px** for the dashboard greeting and **36px** for secondary page headings. These sizes can change with the viewport and text setting. Preserve the 16px readability minimum and the heading hierarchy at every size.
+Use the same roles across desktop widths. At 1440 × 900, increasing the text preference from 100% to 200% changes the greeting from 36px to 72px and medication titles from 20px to 40px. Let content wrap and scroll at larger settings.
 
 ### Typography rules
 
@@ -155,7 +155,7 @@ At **1586 × 992** and **100% text**, CSS computes **53.28px** for the dashboard
 ### Responsive approach
 
 - Mobile-first design. Use the [actual captures](README.md#application-preview) to review both layouts.
-- Reference viewport: 390px wide.
+- Reference viewports are 1440 × 900 for desktop and 390 × 844 for mobile.
 - Single-column layout on narrow screens.
 - All screens use Hebrew language and right-to-left direction.
 - Use `lang="he"` and `dir="rtl"` at the application level, with explicit direction handling for mixed Hebrew/English content where necessary.
@@ -168,8 +168,17 @@ At **1586 × 992** and **100% text**, CSS computes **53.28px** for the dashboard
 | Below 1024 px | The top bar holds the brand and text-size control. The main region normally scrolls between the header and bottom navigation. The footer accounts for the device safe area. |
 | Narrow navigation container | Below 18em of available inline space, the four destinations wrap into two columns. |
 | Short mobile window | The shell lets the document scroll and releases the sticky header so the main area stays reachable. The exact height conditions live in `globals.css`. |
-| From 1024 px | The document scrolls. The same footer navigation becomes a sticky right sidebar with its own scroll area. The accessibility control stays at the top of the content column. |
+| From 1024 px | The document scrolls. The same footer navigation becomes a sticky right sidebar, 240–260px wide at the default text size and 304–324px at 200%. Short windows reduce decorative spacing before the sidebar needs to scroll. The accessibility control stays at the top of the content column. |
 | Desktop workspace below 38rem | The heading moves below the toolbar controls. Card and form grids adapt to the available width as text grows. |
+
+### Desktop report forms
+
+Center each report in the available workspace and limit it to 50rem (800px at the default text size). The mobile width limit remains 40rem. Use the workspace width relative to the current text size to decide which controls fit together.
+
+- From 38rem, show the two medication choices side by side. Keep the guidance and any validation message above both choices.
+- From 46rem, place pain location, date and time on one line in Hebrew reading order. Keep the pain scale left to right and the optional notes across the full card.
+- From 38rem, the collapsed demo selector, Save and Cancel share a row. The expanded selector and any retry message occupy their own rows before the actions.
+- Keep all fields, guidance and actions in document flow. When text grows or feedback appears, allow vertical scrolling. The visual order must follow the keyboard order. Reveal the focused field with minimal scrolling, and keep validation messages in view when reporting errors.
 
 ### Spacing scale
 
@@ -214,7 +223,7 @@ The spacing scale uses a 4px base unit.
 
 ### Desktop sizing and elevation
 
-The [desktop stylesheet](src/styles/desktop.css) uses 24 px corners on cards and the banner, and 16 px on page actions. Dashboard card padding adapts from the 16 px base to the desktop gap. The desktop gap is the sum of the 16 px and 4 px spacing tokens. Raised surfaces use a light two-layer shadow. Active navigation, hover feedback and the capsule illustration each have a separate shadow token.
+The [desktop stylesheet](src/styles/desktop.css) uses 24 px corners on cards and the banner, and 16 px on page actions. Dashboard card padding adapts from the 16 px base to the desktop gap. Desktop sections use a 24 px gap, reduced to 16 px on dashboards with a daily summary at heights up to 55rem. Content uses 24–32 px side insets before centering at a maximum width of 80rem. Raised surfaces use a light two-layer shadow. Active navigation, hover feedback and the capsule illustration each have a separate shadow token.
 
 Apply these desktop values from 1024px. Keep the base card and button radii on smaller screens. Use the approved gradients and shadows only on their designated surfaces.
 

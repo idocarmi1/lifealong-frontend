@@ -1,10 +1,18 @@
 .page:has(.report) { max-inline-size: var(--form-width); }
 .report fieldset {
+  container-type: inline-size;
   min-inline-size: 0;
   padding: 0;
   border: none;
 }
-.report legend { padding: 0; margin-block-end: var(--space-2); }
+/* Use the live fieldset width: WebKit can retain the previous width of a legend on resize. */
+.report legend {
+  max-inline-size: 100cqi;
+  padding: 0;
+  margin-block-end: var(--space-2);
+}
+.report legend bdi { white-space: nowrap; }
+.report :is(input, select, textarea):focus-visible { scroll-margin-block: var(--space-2); }
 .report :where(input:not([type=radio]), select, textarea, .choice) {
   inline-size: 100%;
   min-inline-size: 0;

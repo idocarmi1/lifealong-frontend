@@ -48,7 +48,7 @@ Select any image for the original PNG. These Chromium captures use the productio
 
 ### Desktop
 
-The desktop layout starts at 1024 px. The captures start at 1586 × 992 and include the full page where it extends below the window.
+The desktop layout starts at 1024 px. The captures start at 1440 × 900 and include the full page where it extends below the window.
 
 | Today Dashboard | My Medications |
 | :---: | :---: |
@@ -103,6 +103,10 @@ See the [design system](DESIGN.md) for component rules and responsive behavior.
 
 ## Quality assurance
 
+The [desktop review](docs/testing.md#desktop-layout-and-text-controls) covers all four routes, including keyboard navigation, text resizing and the simulated reports. The current desktop screenshots use the same production build as the final accessibility check.
+
+### Earlier baseline
+
 The [6K.1 review](docs/testing.md#stage-6k1-results) used Chromium on Linux during development. ESLint and the production build passed.
 
 | Local check | Result |
@@ -146,7 +150,7 @@ Open the local URL printed by Vite. The root URL redirects to `/dashboard`.
 
 ### Reviewing the Development Branch
 
-The `work` branch contains changes in development or under review. To preview changes that have not yet reached `main`, switch branches in the cloned repository before installing dependencies. While [pull request #3](https://github.com/idocarmi1/lifealong-frontend/pull/3) is open, use `work` to preview the new desktop layout.
+The `work` branch contains changes in development or under review. To preview changes that have not yet reached `main`, switch branches in the cloned repository before installing dependencies.
 
 ```sh
 git switch work
