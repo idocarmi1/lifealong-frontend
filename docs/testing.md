@@ -4,9 +4,23 @@
 
 Use fictional entries throughout. A successful submission should return to Today with the demo notice and the original progress value. A changed medication count or a saved report would be a regression.
 
+## Large desktop layout
+
+The QHD review compared the original layout at `d7b784c`, a wider layout and the adopted layout with larger type and spacing. ESLint and the production build passed. Chrome Headless Shell 159 on Linux passed 280 route, viewport and text-size comparisons across the three layouts. All 84 comparisons at widths up to 1920px retained the original element geometry. The adopted layout also passed 24 keyboard journeys and 12 simulated form scenarios.
+
+For a manual comparison, use 100% browser zoom, a 16px browser default and 100% app text. Measure the browser viewport, excluding the browser toolbar.
+
+| Viewport | Content width | Side gutters | Form width |
+| --- | ---: | ---: | ---: |
+| 1920 × 1080 | 1280px | 190px each | 800px |
+| 2240 × 1100 | 1360px | 310px each | 800px |
+| 2560 × 1274 | 1440px | 430px each | 800px |
+
+The right sidebar occupies another 260px. At 2560 × 1274, check that the medication history ends above the fold at 100% text. Confirm that both save buttons are visible on the initial report screens. At 200% text, allow vertical scrolling and check that Tab reaches all controls. Native Windows, Edge and Safari checks remain separate from these Linux results.
+
 ## Desktop layout and text controls
 
-ESLint and the production build passed. The final Linux runs used Chrome Headless Shell 159, Firefox 153 and WebKit 26.5. The desktop previews use a 1440 × 900 viewport.
+ESLint and the production build passed. The earlier desktop review at `d7b784c` used Chrome Headless Shell 159, Firefox 153 and WebKit 26.5. The desktop previews use a 1440 × 900 viewport.
 
 | Check | Result | Coverage |
 | --- | --- | --- |

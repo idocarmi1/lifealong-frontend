@@ -226,7 +226,9 @@ textarea {
   /* The desktop shell scales with the viewport and the text preference. */
   /* At 100% reserve 240–260px. Allow another 64px at 200% for Hebrew labels. */
   --sidebar-width: calc(clamp(240px, 18.75vi, 260px) + 4 * (1rem - var(--minimum-text)));
-  --desktop-inset: max(clamp(var(--space-6), 2.5vi, var(--space-8)), (100% - 80rem) / 2);
+  /* At 16px, grow the workspace from 1280px at 1920px to 1440px at 2560px. */
+  --desktop-content-limit: clamp(80rem, 50rem + 25vi, 90rem);
+  --desktop-inset: max(clamp(var(--space-6), 2.5vi, var(--space-8)), (100% - var(--desktop-content-limit)) / 2);
   --desktop-text: var(--font-size-body);
   --desktop-icon: calc(1.5 * var(--desktop-text));
   --desktop-control: 7rem;
@@ -429,5 +431,29 @@ textarea {
     --desktop-ring-size: 5rem;
     --desktop-medicine-tile-height: 2.5rem;
     --desktop-medicine-tile-width: 2.625rem;
+  }
+}
+
+/* Large desktop layout. Grow with both available width and height.
+   Keep the existing form measure, horizontal gutters and user text scale. */
+@media (width > 1920px) and (height > 880px) {
+  .app-shell {
+    --qhd-step: clamp(0px, min(0.3125vi - 6px, 0.625dvh - 5.5px), 2px);
+    --qhd-type: calc(var(--qhd-step) * var(--text-scale));
+    --font-size-caption-label: calc(1rem + var(--qhd-type));
+    --font-size-supporting-body: var(--font-size-caption-label);
+    --line-height-caption-label: calc(1.375rem + var(--qhd-type));
+    --desktop-greeting-size: calc(2.25rem + 2 * var(--qhd-type));
+    --desktop-page-title-size: calc(2rem + 4 * var(--qhd-type));
+    --desktop-section-size: calc(1.5rem + var(--qhd-type));
+    --desktop-prominent-text: calc(1.25rem + var(--qhd-type));
+    --button-min-height: calc(var(--touch-target) + 2 * var(--qhd-step));
+    --input-min-height: var(--button-min-height);
+    --desktop-summary-min-height: clamp(8rem, 16dvh + 13 * var(--qhd-step), 11rem + 13 * var(--qhd-step));
+    --desktop-ring-size: calc(5 * var(--desktop-text) + 4 * var(--qhd-step));
+  }
+
+  .app-shell .page {
+    row-gap: calc(var(--desktop-gap) + 4 * var(--qhd-step));
   }
 }

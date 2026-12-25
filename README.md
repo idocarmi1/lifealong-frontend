@@ -103,7 +103,7 @@ See the [design system](DESIGN.md) for component rules and responsive behavior.
 
 ## Quality assurance
 
-The [desktop review](docs/testing.md#desktop-layout-and-text-controls) covers all four routes, including keyboard navigation, text resizing and the simulated reports. The current desktop screenshots use the same production build as the final accessibility check.
+The [desktop review](docs/testing.md#desktop-layout-and-text-controls) covers all four routes, including keyboard navigation, text resizing and the simulated reports. The [QHD review](docs/testing.md#large-desktop-layout) covers the wider workspace and larger text on large displays. The 1440 × 900 previews still represent the standard desktop layout.
 
 ### Earlier baseline
 
