@@ -136,7 +136,9 @@ Additional hierarchy may use Heebo at 20px or 22px, provided it does not reduce 
 
 ### Responsive desktop typography
 
-At a 16px browser default and 100% text, the dashboard greeting ranges from 32px to 36px with the window width. Other page titles use 32px. Desktop section headings use 24px, with 22px for medication and shortcut sections on short dashboards. The daily summary title remains 24px. Medication names use 20px on both Today and My Medications. Body and supporting text remain 18px and 16px respectively.
+At a 16px browser default and 100% text, for desktop viewports up to 1920px wide, the dashboard greeting ranges from 32px to 36px with the window width. Other page titles use 32px. Desktop section headings use 24px, with 22px for medication and shortcut sections on short dashboards. The daily summary title remains 24px. Medication names use 20px on both Today and My Medications. Body and supporting text remain 18px and 16px respectively.
+
+For windows wider than 1920px and taller than 880px, increase type and spacing gradually using both available dimensions. At 2560 × 1200 and above, page titles reach 40px, sections 26px and medication names 22px. Labels and supporting copy reach 18px, matching the existing body text. These measurements assume a 16px browser default and 100% text.
 
 Use the same roles across desktop widths. At 1440 × 900, increasing the text preference from 100% to 200% changes the greeting from 36px to 72px and medication titles from 20px to 40px. Let content wrap and scroll at larger settings.
 
@@ -223,7 +225,7 @@ The spacing scale uses a 4px base unit.
 
 ### Desktop sizing and elevation
 
-The [desktop stylesheet](src/styles/desktop.css) uses 24 px corners on cards and the banner, and 16 px on page actions. Dashboard card padding adapts from the 16 px base to the desktop gap. Desktop sections use a 24 px gap, reduced to 16 px on dashboards with a daily summary at heights up to 55rem. Content uses 24–32 px side insets before centering at a maximum width of 80rem. Raised surfaces use a light two-layer shadow. Active navigation, hover feedback and the capsule illustration each have a separate shadow token.
+The [desktop stylesheet](src/styles/desktop.css) uses 24 px corners on cards and the banner, and 16 px on page actions. Dashboard card padding adapts from the 16 px base to the desktop gap. Desktop sections use a 24 px gap, reduced to 16 px on dashboards with a daily summary at heights up to 55rem. Content uses 24–32 px side insets before centering. At the default text size the width limit grows from 1280px at a viewport width of 1920px to 1440px at 2560px. With enough height, the vertical section gap grows to 32px, the banner minimum height to 202px and the minimum height for action buttons and form inputs to 52px. Keep the sidebar and form width rules unchanged. Raised surfaces use a light two-layer shadow. Active navigation, hover feedback and the capsule illustration each have a separate shadow token.
 
 Apply these desktop values from 1024px. Keep the base card and button radii on smaller screens. Use the approved gradients and shadows only on their designated surfaces.
 
