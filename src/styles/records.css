@@ -111,3 +111,20 @@
   .navbar .profile { max-width:100%; }
   .navbar .profile-name span:first-child {max-width:10em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 }
+
+.voice-panel {
+  inline-size: min(32rem, 94vw);
+  max-block-size: 90dvh;
+  margin: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  border: var(--input-border);
+  border-radius: var(--radius-input);
+  overflow-wrap: anywhere;
+}
+.voice-panel::backdrop { background: rgb(0 28 44 / 60%); }
+.voice-panel .stack { min-inline-size: 0; grid-template-columns: minmax(0,1fr); }
+.voice-panel audio, .voice-panel input { inline-size: 100%; min-inline-size: 0; }
+.voice-panel [role=status]:empty { display: none; }
+.voice-panel input::file-selector-button { min-block-size: var(--touch-target); }

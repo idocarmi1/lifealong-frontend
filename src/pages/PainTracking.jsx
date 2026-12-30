@@ -1,3 +1,4 @@
+import Recording from '../components/Records/Recording.jsx'
 import { useRef, useState } from 'react'
 import Report, { FormField, DateTimeField } from '../components/Report/Report.jsx'
 import { useRecords } from '../components/Records/context.js'
@@ -89,6 +90,7 @@ export default function PainTracking() {
         </div>
         <div className="record-actions">
           <button type="button" className="record-link" onClick={() => reset(item)}>תיקון</button>
+          <Recording report={item}/>
           <Remove table="pain_reports" id={item.id} label={'דיווח הכאב מ־' + displayTime(item.onset_at)}
             onRemoved={() => { if (edit?.id === item.id) reset(null) }}/>
         </div>

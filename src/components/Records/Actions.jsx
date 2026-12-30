@@ -42,12 +42,13 @@ export function Remove({ table, id, label, onRemoved }) {
     try {
       await write(table, id, null, 'הרשומה נמחקה.')
       onRemoved?.()
-    } catch {
-      setStatus('error')
+    } catch (error) {
+      setStatus(table === 'pain_reports' && error.code === '23503' ? 'attached' : 'error')
     }
   }
   return <>
     <button type="button" className="record-link remove" disabled={status === 'busy'} onClick={remove}>מחיקה</button>
+    {status === 'attached' && <p className="inline-error" role="alert">כדי למחוק את הדיווח, פתחי קודם את ״הקלטה״ ומחקי את קובץ השמע.</p>}
     {status === 'error' && <p className="inline-error" role="alert">המחיקה לא אושרה. רענני את הרשימה ובדקי שוב.</p>}
   </>
 }
