@@ -1,3 +1,4 @@
+import Logout from '../Auth/Logout.jsx'
 import { useId } from 'react'
 import TextSizeControl from '../TextSizeControl/TextSizeControl.jsx'
 import './Navbar.css'
@@ -36,6 +37,7 @@ export default function Navbar() {
     <header className="navbar">
       <Brand />
       <TextSizeControl />
+      <Logout />
     </header>
   )
 }

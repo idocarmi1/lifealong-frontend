@@ -38,11 +38,11 @@ function DailySummaryCard() {
 function QuickActionButton({ icon, to, children }) {
   return <Link className="card quick" to={to}><Icon name={icon}/>{children}<Icon name="arrow"/></Link>
 }
-export default function TodayDashboard() {
+export default function TodayDashboard({ name }) {
   const { state, search } = useLocation()
   const empty = !medicines.length || new URLSearchParams(search).get('demo') === 'empty'
   return <>
-    <PageHeader title="שלום רונית" home subtitle={<>יום ראשון, 13 בדצמבר 2026<span className="demo-time"> · 17:22</span></>}/>
+    <PageHeader title={name && name !== 'משתמשת' ? `שלום ${name}` : 'שלום'} home subtitle={<>יום ראשון, 13 בדצמבר 2026<span className="demo-time"> · 17:22</span></>}/>
     {state?.simulated && <div role="status" className="info success">ההדגמה הושלמה. הדיווח לא נשמר ונתוני הדוגמה נשארו כפי שהיו.</div>}
     {empty ? <section className="card stack"><h2>עדיין לא הוספת תרופות</h2>
       <p>כאן יופיעו התרופות שלך והמעקב היומי שלך.</p>

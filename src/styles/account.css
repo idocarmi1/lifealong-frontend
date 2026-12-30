@@ -1,0 +1,198 @@
+/* The entry screen shares the app palette, imagery, controls and text scaling. */
+.app-shell.account-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  place-items: center;
+  min-block-size: 100dvh;
+  block-size: auto;
+}
+
+.account-shell > main.page {
+  grid-area: auto;
+  margin: 0;
+  max-inline-size: var(--content-width);
+  padding: var(--space-6) var(--space-4);
+  overflow: visible;
+  container: account / inline-size;
+}
+
+.page .account-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  overflow: clip;
+}
+
+.account-brand {
+  background: linear-gradient(to left, var(--color-primary-container) 38%, transparent 90%),
+              url('../assets/lake.webp') left center / auto 100% no-repeat,
+              var(--color-primary-container);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.account-brand .navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: end;
+  font-size: var(--font-size-heading);
+  line-height: 1.25;
+  gap: var(--space-2);
+  overflow-wrap: normal;
+  max-inline-size: 100%;
+}
+
+.account-brand .navbar__brand svg {
+  display: block;
+  inline-size: 1.6em;
+  min-inline-size: 0;
+  inset: auto;
+}
+
+.account-brand .navbar__label {
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.account-body, .account-form, .account-form label, .password-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.account-body {
+  padding: clamp(var(--space-4), 5cqi, var(--space-10));
+  gap: var(--space-4);
+}
+
+.account-body .text-size-trigger {
+  justify-self: end;
+  margin: 0;
+}
+
+.account-body h1 {
+  font-size: var(--desktop-page-title-size, var(--font-size-heading));
+  line-height: 1.25;
+}
+
+.account-form { gap: var(--space-4); }
+.account-form label { color: var(--color-primary); font-weight: var(--font-weight-heading); }
+.account-form input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--input-min-height);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  border: var(--input-border);
+  border-radius: var(--radius-input);
+  padding: var(--space-2) var(--space-3);
+  font-weight: var(--font-weight-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+.account-form input::placeholder { color: var(--color-on-surface-variant); }
+.password-field {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-block-start: calc(-1 * var(--space-2));
+}
+.password-field :is(input, small) { grid-column: 1 / -1; }
+.show-password, .logout button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  color: var(--color-primary);
+  background: transparent;
+  border: 0;
+  font-size: var(--font-size-caption-label);
+  font-weight: var(--font-weight-caption-label);
+  cursor: pointer;
+  border-radius: var(--radius-input);
+}
+.account-form .action { font-weight: var(--font-weight-heading); }
+.account-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--space-2);
+  font-size: var(--font-size-supporting-body);
+}
+.account-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-heading);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.account-switch a:hover { color: var(--color-on-secondary-container); }
+.account-error, .logout p {
+  color: var(--color-on-error-container);
+  background: var(--color-error-container);
+  padding: var(--space-3);
+  border-inline-start: var(--error-marker);
+  border-radius: var(--radius-input);
+  font-size: var(--font-size-supporting-body);
+}
+.account-form button:disabled, .logout button:disabled { cursor: wait; opacity: .8; }
+
+@container account (min-width: 46rem) {
+  .page .account-card { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+  .account-brand {
+    grid-area: 1 / 2;
+    align-items: center;
+    justify-content: start;
+    background: linear-gradient(to bottom, var(--color-surface-container-lowest),
+        var(--color-primary-container) 30%, transparent 65%),
+      url('../assets/lake.webp') 6% bottom / auto 72% no-repeat,
+      var(--color-primary-container);
+    padding-block-start: var(--space-10);
+  }
+  .account-brand .navbar__brand {
+    font-size: var(--desktop-greeting-size, var(--font-size-heading));
+    gap: var(--space-3);
+  }
+  .account-brand .navbar__label { font-size: var(--font-size-body); }
+}
+
+@container account (max-width: 21rem) {
+  .account-brand { padding: var(--space-4); background: var(--color-primary-container); }
+  .account-brand .navbar__brand { font-size: var(--font-size-body); }
+  .password-field { grid-template-columns: minmax(0, 1fr); }
+  .show-password { justify-self: start; }
+}
+
+.logout button:hover { text-decoration: underline; }
+.logout svg { inline-size: var(--icon-size); flex: none; }
+.logout p { margin: var(--space-1); }
+.footer .logout { display: none; }
+@media (width < 1024px) {
+  .navbar:has(.logout) { position: static; }
+  .navbar:has(.logout) .navbar__identity { display: grid; }
+  .navbar:has(.logout) .navbar__label { margin: 0; }
+}
+@media (min-width: 1024px) {
+  .navbar .logout { display: none; }
+  .footer .logout {
+    display: block;
+    margin-inline: var(--space-4);
+    padding-block: var(--space-3);
+    border-block-start: var(--desktop-sidebar-divider);
+  }
+  .footer .logout button {
+    color: inherit;
+    font-size: var(--desktop-text);
+    padding-inline: var(--desktop-nav-padding);
+    min-block-size: var(--desktop-action-min-height);
+    gap: var(--desktop-nav-gap);
+  }
+  .footer .logout button:hover { background: var(--desktop-nav-hover); }
+}

@@ -1,19 +1,19 @@
-import { useLayoutEffect } from 'react'
+import { lazy, Suspense, useLayoutEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar.jsx'
 import Footer from './components/Footer/Footer.jsx'
-import TodayDashboard from './pages/TodayDashboard.jsx'
-import MyMedications from './pages/MyMedications.jsx'
-import RecordMedicationIntake from './pages/RecordMedicationIntake.jsx'
-import PainTracking from './pages/PainTracking.jsx'
 import './styles/screens.css'
+import Account from './pages/Account.jsx'
+import useAccount from './components/Auth/useAccount.js'
+
+const PrivateScreens = lazy(() => import('./pages/PrivateScreens.jsx'))
 
 function PageFocus() {
-  const { key, hash } = useLocation()
+  const { key, hash, pathname } = useLocation()
   useLayoutEffect(() => {
     const heading = document.querySelector('main h1')
     if (!heading) return
-    document.title = heading.textContent + ' | LifeAlong'
+    document.title = (pathname === '/dashboard' ? 'היום' : heading.textContent) + ' | LifeAlong'
     const target = document.getElementById(hash.slice(1)) || heading
     target.tabIndex = -1
     target.focus({ preventScroll: true })
@@ -39,30 +39,43 @@ function PageFocus() {
     const observer = new ResizeObserver(() => {
       if (document.activeElement === target) keepFocusVisible()
     })
-    if (target !== heading) observer.observe(heading.closest('.page'))
+    if (target !== heading) observer.observe(heading.closest('.page') || heading)
     return () => {
       window.removeEventListener('resize', keepFocusVisible)
       observer.disconnect()
     }
-  }, [key, hash])
+  }, [key, hash, pathname])
   return null
 }
 
-export default function App() {
-  return <BrowserRouter>
-    <div className="app-shell">
+function SessionRoutes() {
+  const account = useAccount()
+  if (account.status !== 'guest' && account.status !== 'ready') {
+    return <Account status={account.status}/>
+  }
+  if (account.status === 'guest') {
+    return <>
+      <PageFocus />
+      <Routes>
+        <Route path="/login" element={<Account status="guest"/>}/>
+        <Route path="/signup" element={<Account status="guest" signup/>}/>
+        <Route path="*" element={<Navigate to="/login" replace/>}/>
+      </Routes>
+    </>
+  }
+
+  return <Suspense fallback={<Account status="loading"/>}>
+    <div className="app-shell" key={account.id}>
       <PageFocus />
       <Navbar />
       <main><div className="page">
-        <Routes>
-          <Route path="/dashboard" element={<TodayDashboard/>}/>
-          <Route path="/medications" element={<MyMedications/>}/>
-          <Route path="/intake" element={<RecordMedicationIntake/>}/>
-          <Route path="/pain" element={<PainTracking/>}/>
-          <Route path="*" element={<Navigate to="/dashboard" replace/>}/>
-        </Routes>
+        <PrivateScreens name={account.name}/>
       </div></main>
       <Footer />
     </div>
-  </BrowserRouter>
+  </Suspense>
+}
+
+export default function App() {
+  return <BrowserRouter><SessionRoutes/></BrowserRouter>
 }

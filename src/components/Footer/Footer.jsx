@@ -1,3 +1,4 @@
+import Logout from '../Auth/Logout.jsx'
 import { Link, useLocation } from 'react-router-dom'
 import { Brand } from '../Navbar/Navbar.jsx'
 import './Footer.css'
@@ -59,6 +60,7 @@ export default function Footer() {
           ))}
         </ul>
       </nav>
+      <Logout />
     </footer>
   )
 }
