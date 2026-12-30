@@ -2,7 +2,7 @@
 
 ## Current project
 
-The two migrations and sample data are already installed in the dedicated Free development project through the dashboard SQL Editor. Do not reapply them there. The CLI migration ledger has not been synchronized. Compare remote and local schema and reconcile migration history before any future db push.
+The original two migrations and sample data are already installed in the dedicated Free development project through the dashboard SQL Editor. Do not reapply them there. Only the [Part 8 storage migration](migrations/20261230174508_private_pain_recordings.sql) is recorded in the hosted migration ledger. Compare remote and local schema and reconcile migration history before any future db push.
 
 - The hosted database matches the Module 7 ERD with 6 tables, 44 fields, 6 primary keys, 9 foreign keys, 21 RLS policies and zero anonymous table reads.
 - The original seed uses 3 Auth accounts with 3 profiles, 4 medications, 5 scheduled occurrences, 4 intakes, 4 pain reports and 3 sleep logs. No real personal data. Keep these accounts for testing only.
@@ -23,11 +23,11 @@ The Node script creates a disposable PostgreSQL instance using PGlite. A minimal
 ## Reproducing in a separate empty development project
 
 1. Verify the target is the dedicated LifeAlong development project. Inspect existing migrations, public tables and Auth configuration before running anything. This first migration expects no LifeAlong tables and fresh Auth accounts. Do not apply it to an existing budget app or shared database.
-2. Review both migrations in migrations/ in filename order. The first creates six tables and enables RLS within one transaction. It relies on Supabase-managed auth.users and auth.uid(). The second only applies when the corresponding helper exists. Check the profile trigger in a test project before using signup. A failing trigger can prevent new accounts.
+2. Review all three migrations in migrations/ in filename order. The first creates six tables and enables RLS within one transaction. It relies on Supabase-managed auth.users and auth.uid(). The second only applies when the corresponding helper exists. Check the profile trigger in a test project before using signup. A failing trigger can prevent new accounts.
 3. For the included hosted isolation test use lifealong.demo.a@example.com, lifealong.demo.b@example.com and lifealong.demo.c@example.com via the Auth dashboard without sending email. Use distinct random passwords. The trigger creates their profiles. The role of display_name is cosmetic. Authorization uses the user ID only. The migration does not retroactively populate existing accounts.
 4. For the optional seed, copy seed.demo.sql into the SQL Editor, replace the three NULL values with the quoted demo UIDs in that private editor only, and execute once. It rejects missing IDs and pre-existing fixture data. The sample calendar uses Asia/Jerusalem. No password, key or real UID belongs in source control.
 5. Verify the row counts and policies in Supabase and test with actual signed-in sessions for two different demo users plus a signed-out browser. Check list, direct lookup, attempted writes across accounts, correct login and logout, refresh and error handling. Review the security and performance advisors. Keep private values out of screenshots.
-6. Later, use a publishable client key and project URL via the ignored environment file. Never put a secret or service role key in Vite. File storage is outside this draft.
+6. Later, use a publishable client key and project URL via the ignored environment file. Never put a secret or service role key in Vite. See [Private recordings](../docs/part8.md) for the third migration and verification.
 
 ## Access model
 

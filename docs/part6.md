@@ -28,5 +28,5 @@ The categories are a product addition within the existing schema. A notes line i
 ## Follow-up
 
 - [Part 7](part7.md) verified local environment configuration. Hosting settings remain pending.
-- Part 8 will consider an optional recording attached to a pain report. Ask for microphone access on explicit start, allow stop, play, discard and confirm before upload. Use a private bucket and account-scoped object paths. Verify owner and report linkage, enforce storage policies and file limits, support deletion and retry, and test denial from another account. No public links, transcription service or current microphone access.
+- [Part 8](part8.md) implements the subsequent proposal for an optional recording attached to a pain report. Ask for microphone access on explicit start, allow stop, play, discard and confirm before upload. Use a private bucket and account-scoped object paths. Verify owner and report linkage, enforce storage policies and file limits, support deletion and retry, and test denial from another account. No public links or transcription service.
 - Vercel preview should use isolated test configuration. Verify direct route refresh, auth redirects, email, logout, access isolation and data cleanup before any production release. Real medical use needs separate review.

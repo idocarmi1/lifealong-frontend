@@ -157,7 +157,7 @@ The following entries describe the practice project and local source. They do no
 | 5 · 12–14 | Check [ownership and RLS](../supabase/tests/PART5.md) across accounts. |
 | 6 · 15–19 | Connect [records](part6.md) to the four private screens. Sleep has policies but no screen. |
 | 7 · 20 | Verify [client configuration](part7.md) and the exclusion of local settings from source control. |
-| 8 · 21–22 | Conditional file storage remains pending. See below. |
+| 8 · 21–22 | Private pain recordings in the practice project. [Steps and results](part8.md). |
 | 9 · 23–24 | Existing checks are documented. The course test runner and UI remain pending. |
 
 ### Product work alongside the walkthrough
@@ -166,13 +166,9 @@ The [public home](screenshots/public-home.png), accessibility panel, privacy not
 
 ### File storage
 
-The walkthrough applies these steps when a user uploads files. Static assets and a Google account photo do not use this feature.
+- **Step 21.** The private `pain-recordings` bucket accepts three audio types, up to 5 MiB per sample. Storage policies bind the object path to a report owned by the account.
+- **Step 22.** Open a saved report in the pain history to record or select a sample, preview, save, listen or delete. The [test report](part8.md) covers two accounts and guest access.
 
-| Step | Current evidence | Check before marking complete |
-| --- | --- | --- |
-| 21 · Create a bucket | No file bucket in the project at review time. | Agree on the file type, choose private access for sensitive material and verify owner policies. |
-| 22 · Connect upload | No upload form, object reference or upload request. | Verify upload, progress, error handling, retrieval after login, removal and refusal of access from another account using fictional files. |
-
-Documents and voice recordings are proposals. Changing the data model, creating storage, publishing code and deploying are separate decisions.
+The existing IDs link the object to the report. No columns were added to the Module 7 ERD. Documents and transcription remain deferred.
 
 [Browse public commits](https://github.com/idocarmi1/lifealong-frontend/commits/work/) · [Review the branch workflow](git-workflow.md)

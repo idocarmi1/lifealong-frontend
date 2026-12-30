@@ -32,7 +32,7 @@ This snapshot follows the [development stages](docs/development-stages.md). The 
 | 8 · Backend, Parts 1–3 | Practice database, owner references and fictional fixtures | [Database setup](supabase/README.md) |
 | 8 · Backend, Parts 4–5 | Email accounts, protected routes and row-level security (RLS) on six tables | [Authentication](docs/authentication.md) and [account isolation](supabase/tests/PART5.md) |
 | 8 · Backend, Parts 6–7 | Connected records, local environment verification and checks | [Data operations](docs/part6.md) and [environment](docs/part7.md) |
-| 8 · Backend, Part 8 | Conditional file storage. No bucket, upload form or stored file reference in this edition | [Scope and decision](docs/development-stages.md#file-storage) |
+| 8 · Backend, Part 8 | One private audio attachment per saved pain report, with preview, playback and removal | [Storage and checks](docs/part8.md) |
 
 The public demo, account notices and accessibility controls are product additions. Private course submissions and identity documents stay outside this repository. Existing checks provide evidence for development. The walkthrough's Part 9 test UI and Module 9 deployment are separate future steps.
 
@@ -60,7 +60,7 @@ Add or edit medication details, manage future occurrences and inspect intake his
 Select a medication, quantity, unit, date and time. Start from a medication card for preselection, then optionally link a scheduled occurrence.
 
 **[Pain Tracking](src/pages/PainTracking.jsx)** · `/pain`<br>
-Report pain intensity from 0 to 10, location and onset. Choose optional pain types, add notes and review the history. The rating is a personal report with no diagnostic meaning.
+Report pain intensity from 0 to 10, location and onset. Choose optional pain types, add notes and review the history. Each saved entry can hold one optional audio sample. Use synthetic sounds only. The rating is a personal report with no diagnostic meaning.
 
 Intake history belongs to My Medications. All four routes share Hebrew right-to-left navigation and keyboard focus management. Both forms validate entries inline. The layout adapts to mobile and desktop widths.
 
@@ -181,8 +181,8 @@ Open http://localhost:3000/ to try the public demo. Use a confirmed test account
 
 1. Use the extracted project for this snapshot. Remote branches can differ. Keep the development configuration local. Do not rerun database migrations or seed data on the existing practice project.
 2. Open the pain shortcut, select an intensity, location and optional types. Save a fictional entry. Sign out and back in. Check the history and correct your entry.
-3. Cancel a deletion first. Confirm deletion only for your own temporary test entry.
-4. The Part 7 review covered nine routes at ten viewport sizes and two text scales (180 layouts) in headless Chromium. The browser used fictional API responses for account flows. The live service separately rejected guest reads on all six tables. The selected automated accessibility scans complement manual review. See the [release review](docs/release-review.md) for remaining work.
+3. Open the recording control on the saved report. Preview a synthetic sound, save it, sign in again and play the stored sample.
+4. Cancel deletion once. Then remove the sample, verify that the report remains and remove only your temporary entry.
 
 See [Part 6 checks](docs/part6.md) for intake and schedule cases. Run `node --test tests/*.test.mjs` to check time conversion, categories and daily counts.
 

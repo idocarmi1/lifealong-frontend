@@ -12,7 +12,7 @@ The working directory uses Vite's local environment file `.env.local` for the tw
 
 ## Product additions approved separately from Step 20
 
-Guests see the public introduction and story at `/`. The demo operates in component memory, uses only sample choices and resets when unmounted. Logged-in visitors opening `/` enter the dashboard. Private data is queried separately by [the existing workspace](part6.md). No audio or file storage was added.
+Guests see the public introduction and story at `/`. The demo operates in component memory, uses only sample choices and resets when unmounted. Logged-in visitors opening `/` enter the dashboard. Private data is queried separately by [the existing workspace](part6.md). Audio storage was added later in [Part 8](part8.md).
 
 The accessibility control supports five text sizes, reduced motion, Escape and keyboard focus return. The browser remembers the preferences. Account and workspace links to the information pages open separately so drafts stay in place. At signup the user sees the operator, contact, purpose, optional nature of registration, provider and access/correction channel before entering details.
 
