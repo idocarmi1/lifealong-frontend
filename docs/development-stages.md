@@ -126,4 +126,53 @@ The next local iteration refined the sidebar, infinity mark, lake banner, medica
 
 [`6ddacac`](https://github.com/idocarmi1/lifealong-frontend/commit/6ddacaca229804077b21d40546861957352b214a) moved 110 CSS declarations and 22 SVG presentation attributes to shared tokens and existing styles. The refactor retained the 98 original token values and brought the total to 198 unique names. It updated the same pull request. The [local checks](testing.md#stage-6k1-results) covered 340 layouts and 80 controlled visual comparisons.
 
+## After Stage 6K.1
+
+The remaining entries follow the work in order. Course module numbers identify the submission and walkthrough. A walkthrough part is a checkpoint within that module. Only published changes have commit links.
+
+### Frontend documentation
+
+[Engineering guides](https://github.com/idocarmi1/lifealong-frontend/commit/205e88f7df3c03af417a70f49854c96ca901d252) and the [screen gallery](https://github.com/idocarmi1/lifealong-frontend/commit/9d62c1447d9a4727884c578e972e505aa9613c2f) completed the documentation for [PR #3](https://github.com/idocarmi1/lifealong-frontend/pull/3).
+
+## Stage 7 — Data Design
+
+- **Goal.** Map each screen to its entities, typed fields, relationships and permitted operations. The [ERD](erd.md) was published in [2279375](https://github.com/idocarmi1/lifealong-frontend/commit/2279375ecd93964b91e6590cfc6ef5c9874911a8) and reviewed in [PR #4](https://github.com/idocarmi1/lifealong-frontend/pull/4).
+- **Decision.** Keep scheduled occurrences separate from actual reports. The model contains six application entities, 44 fields, six primary keys, nine foreign keys and no additional unique key. The profile identifier is both PK and FK. Supabase manages the separate authentication table.
+- **Evidence.** The worksheet and repository use the same Mermaid source. The updated worksheet illustrates a planned time of 08:00 and a reported time of 08:12 using the [practice dashboard](screenshots/practice-today.png). Submission files stay private.
+
+### Desktop follow-up after the ERD
+
+[Layout and keyboard fixes](https://github.com/idocarmi1/lifealong-frontend/commit/12dc22f7aefe6f92b60a4e75f73f0cadf4b9555c) and [updated screenshots](https://github.com/idocarmi1/lifealong-frontend/commit/9324b2dad1092674a99b69f9eac94e9390752993) were reviewed in [PR #5](https://github.com/idocarmi1/lifealong-frontend/pull/5). [PR #6](https://github.com/idocarmi1/lifealong-frontend/pull/6) covers the [QHD layout](https://github.com/idocarmi1/lifealong-frontend/commit/1caa8a490716760853629a58cdd87468d8efc5a3). The schema remained unchanged.
+
+## Stage 8 — Backend walkthrough
+
+The following entries describe the practice project and local source. They do not represent separate public commits.
+
+| Part and steps | Work and verification |
+| --- | --- |
+| 1 · 1–3 | Create the dedicated practice project, identify its public client settings and review the dashboard. |
+| 2 · 4–6 | Apply the [six-table schema](../supabase/README.md) using the Stage 7 model. Preserve the shared profile key. |
+| 3 · 7–8 | Use fictional accounts and seed records. The database creates profiles automatically. |
+| 4 · 9–11 | Connect [signup, login and logout](authentication.md). Confirm email and verify the user before opening protected routes. |
+| 5 · 12–14 | Check [ownership and RLS](../supabase/tests/PART5.md) across accounts. |
+| 6 · 15–19 | Connect [records](part6.md) to the four private screens. Sleep has policies but no screen. |
+| 7 · 20 | Verify [client configuration](part7.md) and the exclusion of local settings from source control. |
+| 8 · 21–22 | Conditional file storage remains pending. See below. |
+| 9 · 23–24 | Existing checks are documented. The course test runner and UI remain pending. |
+
+### Product work alongside the walkthrough
+
+The [public home](screenshots/public-home.png), accessibility panel, privacy notices and [release review](release-review.md) supplement the coursework. The public demo resets in memory. The private practice workspace stores records. A later UI experiment formats pain descriptors into a single notes string. The Stage 7 model treats notes as free text. Review separate category relationships before using multiple selections as structured data.
+
+### File storage
+
+The walkthrough applies these steps when a user uploads files. Static assets and a Google account photo do not use this feature.
+
+| Step | Current evidence | Check before marking complete |
+| --- | --- | --- |
+| 21 · Create a bucket | No file bucket in the project at review time. | Agree on the file type, choose private access for sensitive material and verify owner policies. |
+| 22 · Connect upload | No upload form, object reference or upload request. | Verify upload, progress, error handling, retrieval after login, removal and refusal of access from another account using fictional files. |
+
+Documents and voice recordings are proposals. Changing the data model, creating storage, publishing code and deploying are separate decisions.
+
 [Browse public commits](https://github.com/idocarmi1/lifealong-frontend/commits/work/) · [Review the branch workflow](git-workflow.md)

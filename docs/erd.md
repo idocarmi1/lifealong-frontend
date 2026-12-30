@@ -1,6 +1,6 @@
 # LifeAlong · Entity relationship diagram
 
-This is the planned data model for the desktop web interface. The current frontend uses fictional examples and simulates saving. This document does not create database tables.
+This is the Module 7 data model. The practice database implements the tables. See [Part 6](part6.md) for connected features.
 
 ```mermaid
 ---

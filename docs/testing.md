@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Architecture](architecture.md) · [Git workflow](git-workflow.md)
 
-Use fictional entries throughout. A successful submission should return to Today with the demo notice and the original progress value. A changed medication count or a saved report would be a regression.
+**Historical frontend baseline, before backend integration.** For the current practice project follow [Part 6](part6.md) and [Part 7](part7.md). The rest of this document applies to the old demo only. Use fictional entries throughout. A successful submission should return to Today with the demo notice and the original progress value. A changed medication count or a saved report would be a regression.
 
 ## Large desktop layout
 

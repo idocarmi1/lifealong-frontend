@@ -2,81 +2,18 @@
 
 [Project overview](../README.md) · [Test the behavior](testing.md) · [Design system](../DESIGN.md)
 
-LifeAlong renders four pages inside one browser application. The URL identifies the current view and optional medication selection. Form entries stay in the current form. The only preference written to browser storage is text size.
+LifeAlong has a public home page, two information pages, two account screens and four protected pages. [App.jsx](../src/App.jsx) handles session state and [PrivateScreens](../src/pages/PrivateScreens.jsx) mounts the authenticated routes after verification. The browser stores the Supabase session and the text-size and motion preferences. Reports are submitted to the development database. Only fictional records belong here.
 
-## Implementation boundary
+## Rendering and data
 
-The four pages run in a browser with [fixed example data](../src/data/demo.js). There is no application server, account session or database in this build. [The planned MVP diagram](architecture/lifealong-architecture.svg) covers future Vercel hosting, Supabase Auth and API access, and PostgreSQL with account-level Row Level Security. The diagrams below describe the frontend that runs today.
-
-## Rendering and components
-
-[The HTML document](../index.html) sets Hebrew and RTL direction. [main.jsx](../src/main.jsx) imports the global stylesheet and mounts `App` in React `StrictMode`. [App.jsx](../src/App.jsx) wraps the shell in `BrowserRouter` and imports the shared screen layout. The shared `.app-shell` keeps the header and navigation mounted. Only the view inside `main` changes with the route.
-
-```mermaid
-flowchart TB
-    Entry["index.html and main.jsx"] -->|Mount| App["App and BrowserRouter"]
-    App -->|Location changes| Focus["PageFocus"]
-    App -->|Persistent header| Nav["Navbar"]
-    App -->|Active view| Routes["Routes in main"]
-    App -->|Shared navigation| Foot["Footer · bottom bar or sidebar"]
-    Nav -->|Text controls| Size["TextSizeControl"]
-    Size <-->|Text size only| Store["localStorage"]
-    Routes -->|/dashboard| Today["Today Dashboard"]
-    Routes -->|/medications| Med["My Medications"]
-    Routes -->|/intake| Intake["Record Medication Intake"]
-    Routes -->|/pain| Pain["Pain Tracking"]
-    Today -->|Summary view| Card["MedicationCard"]
-    Med -->|Detailed view| Card
-    Intake -->|Intake fields| Report["Report"]
-    Pain -->|Pain fields| Report
-```
-
-| Source | Responsibility |
-| --- | --- |
-| [Navbar](../src/components/Navbar/Navbar.jsx) and [TextSizeControl](../src/components/TextSizeControl/TextSizeControl.jsx) | Render the text-size trigger and dialog. The shared `Brand` component appears in the header on mobile and the sidebar on desktop. |
-| [Footer](../src/components/Footer/Footer.jsx) | Link to Today, Medications, Record and History. On Pain, the Record link uses `aria-current="location"`. |
-| [Shared](../src/components/Shared/Shared.jsx) | Provide page headings, links or buttons, icons and information banners. Secondary pages include a link back to Today. |
-| [MedicationCard](../src/components/Medication/MedicationCard.jsx) | Show the name and purpose. Today uses the default status and intake summary. My Medications supplies detailed content as children. |
-| [Report](../src/components/Report/Report.jsx) | Share date and time fields, validation, error descriptions, scenario selection and completion between both forms. |
+1. [useAccount](../src/components/Auth/useAccount.js) checks the identity with Auth and reads the current profile. The signup trigger creates profiles. The profile dialog updates only the display name. See [authentication](authentication.md).
+2. The private workspace is keyed by user ID. [Records](../src/components/Records/Records.jsx) loads the tables required for each route, aborts obsolete requests and provides loading, empty, error and retry states. Private components are lazy-loaded.
+3. [The data layer](../src/lib/records.js) scopes queries to the active account and orders results by timestamp and then ID, in pages of 500 records. Writes request the affected row. A rejected operation or missing row cannot produce a success message. Database policies and constraints remain authoritative.
+4. [Tracking helpers](../src/lib/tracking.js) map the current instant into the Israel calendar, group quantities by medicine and unit and count linked daily occurrences. [Part 6](part6.md) explains reporting and editing.
 
 ## Navigation and interaction
 
-The diagram follows the main reporting paths. Rectangles with route names represent pages. Other nodes describe actions, decisions or sections inside a page.
-
-```mermaid
-flowchart TB
-    Start(["Root or unmatched path"]) -->|Replace URL| D["Today Dashboard"]
-    D -->|View medications| M["My Medications"]
-    M -->|History link| H(["Focus history section on this page"])
-    D -->|Quick action or card| I["Record Medication Intake"]
-    M -->|Intake action| I
-    D -->|Pain shortcut| P["Pain Tracking"]
-    I -->|Submit| V{"Valid fields?"}
-    P -->|Submit| V
-    V -->|No| E(["Focus field and show error"])
-    E -->|Correct and resubmit| V
-    V -->|Yes| S{"Selected scenario"}
-    S -->|Offline or pending| R(["Keep entries and focus retry"])
-    R -->|Retry in normal mode| Done(["Simulated completion"])
-    S -->|Normal| Done
-    Done -->|Replace URL and show status| D
-```
-
-- **[Today Dashboard](../src/pages/TodayDashboard.jsx)** reads `demo=empty` to replace the summary and medication cards with an empty state. Its add action links to `/medications#add`, which opens an explanation.
-- **[My Medications](../src/pages/MyMedications.jsx)** contains the history list. From any page the footer's History link goes to `/medications#history`. The history heading and list belong to this route. Add and edit controls cannot mutate records.
-- **[Record Medication Intake](../src/pages/RecordMedicationIntake.jsx)** preselects only a single recognized `med` value. Missing, unknown or duplicate values leave the group unselected. Selecting a radio option replaces the query string. A location key remounts `Report` so earlier quantities cannot follow a different selection through Back or Forward. An explicit radio change restores focus to that option.
-- **[Pain Tracking](../src/pages/PainTracking.jsx)** opens from the Today shortcut. The 0–10 scale is a personal report. It has no diagnostic meaning.
-
-After navigation, `PageFocus` updates the document title and focuses the matching fragment or the page heading. A fragment scrolls into view. Otherwise the page and main scroll positions return to the top. Cancel links return to Today without a completion flag. A resize handler scrolls a focused control into view when the scroll container changes. A `ResizeObserver` also keeps a focused fragment in view as fonts or text preferences change the layout.
-
-## Data and validation
-
-[demo.js](../src/data/demo.js) exports two example medications and three history entries. Today and My Medications read the medication list. My Medications also reads the history entries. Intake looks up the selected example by ID. Today counts medications whose `recorded` flag is true and divides by the number of examples to calculate the rounded percentage. The empty state skips this calculation. Simulated submissions leave the flags and history unchanged.
-
-1. `Report` prevents a native submission. It checks browser validity and custom rules in form order. Intake requires a medication, positive quantity and unit. Pain requires a selected intensity, including zero as a valid choice, and a nonblank location. Notes are optional.
-2. Both forms require a calendar date and a 24-hour time. On blur, valid numeric input becomes `DD/MM/YYYY` and `HH:MM`. Checking the year, month and day against a UTC date rejects calendar rollover.
-3. The first invalid field gets focus. Its group receives `aria-invalid` and `aria-describedby` pointing to the inline alert. Existing example descriptions are retained. Editing the affected field clears the error.
-4. Offline and pending are selectable simulations. The mounted form retains entries and focuses retry. Retry completes the simulation directly. Normal submission and retry replace the current location with `/dashboard` and pass `simulated: true` in router state. A status message explains that nothing was saved. No report payload leaves the browser.
+Guests can use the in-memory demo at `/` or open `/login` or `/signup`. The routes `/privacy` and `/accessibility` work both before and after sign-in. Signed-in users enter `/dashboard`. `/medications#history` focuses the intake history after loading. A medication link passes a single account-owned ID to `/intake`. A correction uses the report ID. Switching medicine resets quantity, unit and plan selection. `/pain` includes the report form and its own history. PageFocus resets the heading or fragment on route changes. The shared header and footer maintain the text control and sign-out access.
 
 ## Responsive shell
 
