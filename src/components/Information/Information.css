@@ -1,0 +1,96 @@
+.information {
+  max-inline-size: 52rem;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 48px);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+.information article {
+  padding: clamp(16px, 4vw, 40px);
+  background: white;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.information h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0;
+}
+.information h2 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  margin-block: 1.25em 0.3em;
+}
+.information p {
+  margin: 0 0 0.5em;
+  line-height: 1.65;
+}
+.information .revision {
+  color: var(--color-on-surface-variant);
+  font-size: 1rem;
+  margin-top: 0.5em;
+}
+.info-top,
+.info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.info-top {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.info-links {
+  padding-block: 12px;
+}
+.info-top a,
+.info-links a,
+.account-home {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+.information a,
+.info-links a,
+.privacy-notice a,
+.account-home {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: inherit;
+}
+:is(.info-links, .information, .privacy-notice) a:hover,
+.account-home:hover {
+  text-decoration-thickness: 3px;
+}
+.privacy-notice {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.privacy-notice p {
+  margin: 0;
+}
+.skip-link {
+  position: fixed;
+  inset: 10px 10px auto auto;
+  z-index: 1000;
+  background: white;
+  color: var(--color-primary);
+  padding: 12px;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}

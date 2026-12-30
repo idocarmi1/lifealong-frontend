@@ -5,7 +5,9 @@ import Footer from './components/Footer/Footer.jsx'
 import './styles/screens.css'
 import Account from './pages/Account.jsx'
 import useAccount from './components/Auth/useAccount.js'
+import { InformationLinks, InformationPage } from './components/Information/Information.jsx'
 
+const Landing = lazy(() => import('./pages/Landing.jsx'))
 const PrivateScreens = lazy(() => import('./pages/PrivateScreens.jsx'))
 
 function PageFocus() {
@@ -50,6 +52,13 @@ function PageFocus() {
 
 function SessionRoutes() {
   const account = useAccount()
+  const { pathname } = useLocation()
+  if (pathname === '/privacy' || pathname === '/accessibility') {
+    return <><PageFocus/><InformationPage privacy={pathname === '/privacy'}/></>
+  }
+  if (pathname === '/' && ['guest', 'missing', 'unavailable'].includes(account.status)) {
+    return <Suspense fallback={<p role="status">טוענים את דף הבית…</p>}><PageFocus/><Landing/></Suspense>
+  }
   if (account.status !== 'guest' && account.status !== 'ready') {
     return <Account status={account.status}/>
   }
@@ -67,9 +76,11 @@ function SessionRoutes() {
   return <Suspense fallback={<Account status="loading"/>}>
     <div className="app-shell" key={account.id}>
       <PageFocus />
+      <a className="skip-link" href="#workspace">דילוג לתוכן</a>
       <Navbar account={account}/>
-      <main><div className="page">
+      <main id="workspace" tabIndex={-1}><div className="page">
         <PrivateScreens account={account}/>
+        <InformationLinks separate/>
       </div></main>
       <Footer account={account}/>
     </div>

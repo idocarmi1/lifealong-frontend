@@ -4,6 +4,7 @@ import { Brand } from '../components/Navbar/Navbar.jsx'
 import TextSizeControl from '../components/TextSizeControl/TextSizeControl.jsx'
 import { ActionButton, Icon } from '../components/Shared/Shared.jsx'
 import { supabase } from '../lib/supabase.js'
+import { PrivacyNotice, InformationLinks } from '../components/Information/Information.jsx'
 import '../styles/account.css'
 
 function message(error, signup) {
@@ -76,8 +77,12 @@ function AuthForm({ signup }) {
     <ActionButton to="/login">חזרה לכניסה</ActionButton>
   </div>
 
-  return <form className="account-form" onSubmit={submit} aria-busy={busy}>
+  return <form method="post" className="account-form" onSubmit={submit} aria-busy={busy}>
     <h1>{signup ? 'יצירת חשבון' : 'כניסה לחשבון'}</h1>
+    {signup ? <PrivacyNotice/> : <aside className="privacy-notice" aria-label="לפני הכניסה">
+      <p>סביבת תרגול בלבד. אין להזין מידע רפואי אמיתי. החשבון עשוי להישאר מחובר גם לאחר סגירת הדפדפן. בסיום השימוש יש ללחוץ על ״התנתקות״.</p>
+      <Link to="/privacy" target="_blank" rel="noopener noreferrer">מידע על פרטיות ואחסון בסינגפור (בלשונית חדשה)</Link>
+    </aside>}
     {signup && <label>שם לתצוגה
       <input name="displayName" autoComplete="nickname" maxLength={40} dir="auto" required/>
     </label>}
@@ -118,7 +123,10 @@ export default function Account({ status, signup = false }) {
       <div className="card account-card">
         <div className="account-brand"><Brand /></div>
         <div className="account-body">
-          <TextSizeControl/>
+          <div className="info-top">
+            {status !== 'loading' && <Link to="/" className="account-home">חזרה לדף הבית</Link>}
+            <TextSizeControl/>
+          </div>
           {status === 'guest' ? <AuthForm key={String(signup)} signup={signup}/> :
             status === 'loading' ? <p role="status">בודקים את החיבור לחשבון…</p> :
             <div className="account-form">
@@ -127,6 +135,7 @@ export default function Account({ status, signup = false }) {
                 'לא הצלחנו לאמת את החיבור. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.'}</p>
               <ActionButton onClick={() => window.location.reload()}>ניסיון חוזר</ActionButton>
             </div>}
+          {status !== 'loading' && <InformationLinks separate/>}
         </div>
       </div>
     </main>

@@ -97,3 +97,15 @@
 }
 
 .text-size-reset { inline-size: 100%; }
+
+.motion-choice {
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.motion-choice input { flex: none; width: 20px; height: 20px; accent-color: var(--color-primary); }

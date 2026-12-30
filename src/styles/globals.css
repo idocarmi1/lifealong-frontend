@@ -457,3 +457,25 @@ textarea {
     row-gap: calc(var(--desktop-gap) + 4 * var(--qhd-step));
   }
 }
+
+html[data-still], html[data-still] *, html[data-still] *::before, html[data-still] *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html, html *, html *::before, html *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
