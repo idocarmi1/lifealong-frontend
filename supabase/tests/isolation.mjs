@@ -124,6 +124,38 @@ try {
   }
   await login(a)
   assert.equal(await val('select intensity from pain_reports'+where),10)
+  // Disposable metadata fixture only. Hosted objects must use the Storage API.
+  await sql(`reset role;
+    create schema storage;
+    create table storage.buckets(id text primary key,name text,public bool,file_size_limit bigint,allowed_mime_types text[]);
+    create table storage.objects(bucket_id text,name text,owner_id text default auth.uid()::text,primary key(bucket_id,name));
+    alter table storage.objects enable row level security;
+    grant usage on schema storage to anon,authenticated;
+    grant select,insert,update,delete on storage.objects to anon,authenticated;`)
+  await sql(read('../migrations/20261230174508_private_pain_recordings.sql'))
+  assert.equal(await val("select not public and file_size_limit=5242880 from storage.buckets where id='pain-recordings'"),true)
+  const path=a+'/'+report
+  const insertAudio=(key,bucket='pain-recordings')=>`insert into storage.objects(bucket_id,name) values ('${bucket}','${key}')`
+  await sql('set role anon')
+  await reject(insertAudio(path),'42501')
+  await login(a)
+  await reject(insertAudio(a+'/'+c),'42501')
+  await reject(insertAudio(b+'/'+report),'42501')
+  await reject(insertAudio(path+'/extra'),'42501')
+  await reject(insertAudio(path,'other'),'42501')
+  await sql(insertAudio(path))
+  assert.equal(await val('select count(*)::int from storage.objects'),1)
+  await reject(insertAudio(path),'23505')
+  assert.equal((await db.query("update storage.objects set name='other' returning name")).rows.length,0)
+  await reject('delete from pain_reports'+where,'23503')
+  await login(b)
+  await reject(insertAudio(b+'/'+report),'42501')
+  await reject(insertAudio(path),'42501')
+  assert.equal(await val('select count(*)::int from storage.objects'),0)
+  assert.equal((await db.query('delete from storage.objects returning name')).rows.length,0)
+  await login(a)
+  assert.equal(await val('delete from storage.objects returning name'),path)
+  log('Private recording fixture: owner, path, uniqueness, deletion order and isolation')
   assert.equal(await val('delete from pain_reports'+where+' returning id'),report)
   log('Pain CRUD, 0 and 10 accepted, out-of-range rejected, other user read/update/delete blocked')
   await sql('insert into sleep_logs(sleep_date,duration_minutes) values(current_date,100)')
