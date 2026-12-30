@@ -32,7 +32,7 @@ export function Icon({ name }) {
 export function PageHeader({ title, subtitle, home = false }) {
   return <div className="page-heading">
     {!home && <Link className="plain" to="/dashboard"><Icon name="back"/>חזרה למסך היום</Link>}
-    <div className="row"><h1>{title}</h1><span className="tag">נתוני הדגמה</span></div>
+    <div className="row"><h1>{title}</h1><span className="tag">סביבת תרגול</span></div>
     <p>{subtitle}</p>
   </div>
 }

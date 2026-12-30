@@ -51,5 +51,6 @@ export default function useAccount() {
     }
   }, [])
 
-  return account
+  return { ...account, rename: name => setAccount(prev =>
+    prev.id === account.id ? { ...prev, name } : prev) }
 }

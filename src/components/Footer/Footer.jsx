@@ -1,3 +1,4 @@
+import Profile from '../Auth/Profile.jsx'
 import Logout from '../Auth/Logout.jsx'
 import { Link, useLocation } from 'react-router-dom'
 import { Brand } from '../Navbar/Navbar.jsx'
@@ -39,7 +40,7 @@ const paths = {
   history: '/medications#history',
 }
 
-export default function Footer() {
+export default function Footer({ account }) {
   const { pathname, hash } = useLocation()
   const current = hash === '#history' ? pathname + hash : pathname
   return (
@@ -60,6 +61,7 @@ export default function Footer() {
           ))}
         </ul>
       </nav>
+      <Profile account={account}/>
       <Logout />
     </footer>
   )

@@ -1,0 +1,113 @@
+.page .report.live-report {
+  grid-template-columns: minmax(0,1fr);
+  inline-size: min(100%,var(--form-width));
+  margin-inline: auto;
+}
+.page .pain-block, .page .pain-block + section {
+  inline-size: min(100%, var(--form-width));
+  margin-inline: auto;
+}
+.pain-block > .info { margin-bottom: var(--space-3); }
+.page .record-form, .record-form > fieldset { min-inline-size: 0; }
+.record-form > fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0,1fr);
+}
+.record-form input:not([type=radio]), .record-form select, .record-form textarea {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: var(--input-min-height);
+  border: var(--input-border);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+}
+.page .record-form label { font-weight: var(--font-weight-caption-label); }
+.page .record-form .cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--quick-min)), 1fr));
+}
+.page .record-form .time-group { gap: 0; }
+.record-link, .profile-name {
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  border-radius: var(--radius-input);
+  padding: var(--space-1) var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-target);
+  font-size: var(--font-size-caption-label);
+  font-weight: var(--font-weight-heading);
+  cursor: pointer;
+}
+.page .record-link { text-decoration: underline; text-underline-offset: var(--space-1); }
+.page .record-link.remove { color: var(--color-error); }
+.record-actions,.pain-options { display:flex; flex-wrap:wrap; gap:var(--space-2); }
+.record-actions .action { flex: 1 1 auto; }
+.pain-options button {
+  min-block-size: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-container-lowest);
+  border-radius: var(--radius-button);
+  border: var(--input-border);
+  color: var(--color-primary);
+  font-size: var(--font-size-caption-label);
+  flex: 1 0 auto;
+}
+.pain-options button[aria-pressed="true"] {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border-color: var(--color-primary);
+  box-shadow: var(--choice-selected-shadow);
+  font-weight: var(--font-weight-heading);
+  text-decoration: underline;
+}
+.record-link:hover, .pain-options button:hover { background-color: var(--color-primary-container); }
+.plan { border-block-start: var(--soft-rule); padding-block-start: var(--space-2); }
+.page .notes { white-space: pre-line; }
+.page .record-form button:disabled { cursor: wait; opacity: .75; }
+.record-form .inline-error {
+  padding: var(--space-3);
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-radius: var(--radius-input);
+}
+.profile-name { gap:var(--space-2); flex-wrap:wrap; max-inline-size:100%; }
+.profile-name span:last-child { text-decoration:underline; font-weight:var(--font-weight-body); }
+.profile-dialog {
+  color: var(--color-primary);
+  background: var(--color-surface-container-lowest);
+  inline-size: min(var(--nav-width), 100% - var(--space-6));
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  border: var(--soft-rule);
+  --focus-ring: medium solid var(--color-primary);
+}
+.profile-dialog::backdrop { background: var(--veil); }
+.profile-dialog :is(.stack,form) {display:grid; gap:var(--space-3); grid-template-columns:minmax(0,1fr)}
+.profile-dialog h2 {margin:0;font-size:var(--font-size-heading)}
+.profile-dialog .action {
+  min-block-size: var(--touch-target);
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: var(--action-border);
+  cursor:pointer;
+}
+.profile-dialog .secondary {color:var(--color-primary);background:var(--color-on-primary)}
+.footer .profile { display:none; }
+@media (min-width:1024px) {
+  .navbar .profile { display:none; }
+  .footer .profile { display:block; flex:none; margin:var(--space-3) var(--space-4); }
+  .footer .profile-name { color:var(--color-on-primary); justify-content:start; padding-inline:var(--desktop-nav-padding); }
+}
+@media (width < 1024px) {
+  .navbar .profile { max-width:100%; }
+  .navbar .profile-name span:first-child {max-width:10em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+}

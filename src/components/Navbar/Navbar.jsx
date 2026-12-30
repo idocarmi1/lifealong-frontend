@@ -1,3 +1,4 @@
+import Profile from '../Auth/Profile.jsx'
 import Logout from '../Auth/Logout.jsx'
 import { useId } from 'react'
 import TextSizeControl from '../TextSizeControl/TextSizeControl.jsx'
@@ -32,11 +33,12 @@ export function Brand() {
   )
 }
 
-export default function Navbar() {
+export default function Navbar({ account }) {
   return (
     <header className="navbar">
       <Brand />
       <TextSizeControl />
+      <Profile account={account}/>
       <Logout />
     </header>
   )

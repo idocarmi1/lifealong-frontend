@@ -1,17 +1,13 @@
 import { Link, useLocation } from 'react-router-dom'
-import { PageHeader, Icon, InfoBanner, ActionButton } from '../components/Shared/Shared.jsx'
+import { Icon, InfoBanner, ActionButton } from '../components/Shared/Shared.jsx'
 import MedicationCard from '../components/Medication/MedicationCard.jsx'
-import { medicines } from '../data/demo.js'
+import { useRecords } from '../components/Records/context.js'
+import { summarize } from '../lib/tracking.js'
 
-function DailySummaryCard() {
-  const total = medicines.length
-  const recorded = medicines.filter(medicine => medicine.recorded).length
+function DailySummaryCard({ total, recorded }) {
+  if (!total) return <section className="summary stack"><h2>סיכום יומי</h2><p>אין מועדי נטילה מתוכננים להיום.</p></section>
   const percent = Math.round(recorded / total * 100)
-  const intake = recorded === 1 ? 'נטילה אחת' : `${recorded} נטילות`
-  const verb = recorded === 1 ? 'תועדה' : 'תועדו'
-  const planned = total === 2 ? 'שתי תרופות' : `${total} תרופות`
-  const mobileSummary = `${planned} מתוכננות להיום. ${intake} ${verb}.`
-  const desktopSummary = `${verb} ${intake} מתוך ${total === 2 ? 'שתיים' : total}`
+  const summary = `תיעוד נטילה קיים עבור ${recorded} מתוך ${total} מועדים להיום`
 
   return <section className="summary stack daily-summary">
     <div className="summary-ring" aria-hidden="true">
@@ -30,25 +26,25 @@ function DailySummaryCard() {
       <b dir="ltr">{percent}%</b>
     </div>
     <div className="row"><h2>סיכום יומי</h2><b aria-hidden="true">{recorded} מתוך {total}</b></div>
-    <progress value={recorded} max={total} aria-label="נטילות שתועדו היום" aria-valuetext={mobileSummary}/>
-    <p className="summary-mobile" aria-hidden="true">{mobileSummary}</p>
-    <p className="summary-desktop">{desktopSummary}</p>
+    <progress value={recorded} max={total} aria-label="נטילות שתועדו היום" aria-valuetext={summary}/>
+    <p className="summary-mobile" aria-hidden="true">{summary}</p>
+    <p className="summary-desktop">{summary}</p>
   </section>
 }
 function QuickActionButton({ icon, to, children }) {
   return <Link className="card quick" to={to}><Icon name={icon}/>{children}<Icon name="arrow"/></Link>
 }
-export default function TodayDashboard({ name }) {
-  const { state, search } = useLocation()
-  const empty = !medicines.length || new URLSearchParams(search).get('demo') === 'empty'
+export default function TodayDashboard({ now }) {
+  const { state } = useLocation()
+  const { medications, medication_schedules, medication_intakes } = useRecords()
+  const { medicines, total, recorded } = summarize(medications, medication_schedules, medication_intakes, now)
   return <>
-    <PageHeader title={name && name !== 'משתמשת' ? `שלום ${name}` : 'שלום'} home subtitle={<>יום ראשון, 13 בדצמבר 2026<span className="demo-time"> · 17:22</span></>}/>
-    {state?.simulated && <div role="status" className="info success">ההדגמה הושלמה. הדיווח לא נשמר ונתוני הדוגמה נשארו כפי שהיו.</div>}
-    {empty ? <section className="card stack"><h2>עדיין לא הוספת תרופות</h2>
+    {state?.savedIntake && <div role="status" className="info success">הנטילה נשמרה בחשבון.</div>}
+    {!medicines.length ? <section className="card stack"><h2>עדיין לא הוספת תרופות</h2>
       <p>כאן יופיעו התרופות שלך והמעקב היומי שלך.</p>
       <ActionButton to="/medications#add">הוספת תרופה ראשונה</ActionButton>
     </section> : <>
-      <DailySummaryCard/>
+      <DailySummaryCard total={total} recorded={recorded}/>
       <section className="stack dashboard-medicines">
         <div className="row">
           <h2>התרופות שלי</h2>
@@ -56,7 +52,7 @@ export default function TodayDashboard({ name }) {
             <span>לכל התרופות<span className="link-suffix"> שלי</span></span><Icon name="arrow"/>
           </Link>
         </div>
-        <div className="cards">{medicines.map(m => <MedicationCard key={m.id} medicine={m}/>)}</div>
+        <div className="cards">{medicines.map(m => <MedicationCard key={m.id} medicine={m} now={now}/>)}</div>
       </section>
     </>}
     <section className="stack quick-report"><h2>תיעוד מהיר</h2><div className="shortcuts">
@@ -64,6 +60,6 @@ export default function TodayDashboard({ name }) {
       <QuickActionButton icon="pain" to="/pain">דיווח כאב או תסמין</QuickActionButton>
       <QuickActionButton icon="list" to="/medications">התרופות שלי</QuickActionButton>
     </div></section>
-    <InfoBanner>הנתונים המוצגים הם דיווחים לדוגמה בלבד ואינם מהווים המלצה רפואית.</InfoBanner>
+    <InfoBanner>סביבת תרגול בלבד. הדיווחים אינם הנחיות לנטילת תרופות.</InfoBanner>
   </>
 }

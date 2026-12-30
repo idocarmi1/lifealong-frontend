@@ -67,11 +67,11 @@ function SessionRoutes() {
   return <Suspense fallback={<Account status="loading"/>}>
     <div className="app-shell" key={account.id}>
       <PageFocus />
-      <Navbar />
+      <Navbar account={account}/>
       <main><div className="page">
-        <PrivateScreens name={account.name}/>
+        <PrivateScreens account={account}/>
       </div></main>
-      <Footer />
+      <Footer account={account}/>
     </div>
   </Suspense>
 }
